@@ -783,51 +783,52 @@ To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$, 
 \begin{tikzpicture}
 \begin{axis}[
   width=0.86\textwidth,
-  height=0.39\textwidth,
+  height=0.37\textwidth,
   xlabel={Number of qubits $n$},
-  ylabel={Frustration density $\rho_n = \CD(\Wspace(2n-1,2)) / L_n$},
+  ylabel={Frustration density $\rho_n$},
   xmin=1.7, xmax=7.3,
-  ymin=0.14, ymax=0.52,
+  ymin=0.16, ymax=0.52,
   xtick={2,3,4,5,6,7},
-  ytick={0.15, 0.20, 0.25, 0.2941, 0.35, 0.40, 0.45, 0.50},
-  yticklabels={0.15, 0.20, 0.25, $\frac{5}{17}$, 0.35, 0.40, 0.45, 0.50},
+  ytick={0.20, 0.25, 0.2941, 0.35, 0.40, 0.45, 0.50},
+  yticklabels={0.20, 0.25, $\frac{5}{17}$, 0.35, 0.40, 0.45, 0.50},
   grid=major,
   grid style={gray!22},
+  legend columns=2,
   legend style={
-    at={(0.98,0.04)},
-    anchor=south east,
+    at={(0.5,1.04)},
+    anchor=south,
     font=\scriptsize,
     draw=Slate!45,
     fill=white,
-    fill opacity=0.94,
-    cells={anchor=west}
+    cells={anchor=west},
+    /tikz/every even column/.append style={column sep=0.35cm}
   },
   tick label style={font=\small},
   label style={font=\small\bfseries}
 ]
-  % Asymptotic ceiling 1/2
-  \addplot[domain=1.7:7.3, dotted, Slate, thick] {0.5};
-  \addlegendentry{Trivial upper ceiling $1/2$}
-
   % Heuristic upper bounds from Muller et al. (2025) Table 1
   % n=2: 3/15=0.2000; n=3: 63/315=0.2000; n=4: 1575/5355=0.294118;
   % n=5: 31479/86955=0.362015; n=6: 553140/1396395=0.396120; n=7: 9406024/22362795=0.420610
   \addplot[color=Amber, thick, mark=triangle*, mark size=2.6pt] coordinates {
     (2, 0.200000) (3, 0.200000) (4, 0.294118) (5, 0.362015) (6, 0.396120) (7, 0.420610)
   };
-  \addlegendentry{Exact ($n\le 4$) / heuristic upper bounds~\cite{muller2025heuristic} ($n\ge 5$)}
+  \addlegendentry{Exact ($n\le 4$) / heuristic UB~\cite{muller2025heuristic} ($n\ge 5$)}
 
   % Universal lift 5/17 for n >= 4 (this work)
   \addplot[color=Teal, very thick, mark=*, mark size=2.4pt] coordinates {
     (4, 0.294118) (5, 0.294118) (6, 0.294118) (7, 0.294118)
   };
-  \addlegendentry{Unconditional lower bound $\rho_n \ge 5/17$ (\Cref{thm:general-lift})}
+  \addlegendentry{Lower bound $\rho_n \ge 5/17$ (\Cref{thm:general-lift})}
 
   % Prior doily lower bound 1/5 for n >= 2
   \addplot[color=Crimson, thick, dashed, mark=square*, mark size=2.1pt] coordinates {
     (2, 0.200000) (3, 0.200000) (4, 0.200000) (5, 0.200000) (6, 0.200000) (7, 0.200000)
   };
-  \addlegendentry{Prior doily-averaging lower bound $\rho_n \ge 1/5$~\cite{muller2025heuristic}}
+  \addlegendentry{Prior doily bound $\rho_n \ge 1/5$~\cite{muller2025heuristic}}
+
+  % Asymptotic ceiling 1/2
+  \addplot[domain=1.7:7.3, dotted, Slate, thick] {0.5};
+  \addlegendentry{Trivial upper ceiling $1/2$}
 
   % Highlight exact n=4 equality in open upper-left whitespace
   \node[font=\scriptsize\bfseries, Teal, anchor=east, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt] at (axis cs:3.72, 0.375) {Exact $\frac{1575}{5355} = \frac{5}{17}$};
