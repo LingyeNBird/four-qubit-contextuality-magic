@@ -121,7 +121,7 @@ Here we resolve this unconditionally: every normalized four-qubit pure state $\k
   \CD(\Wspace(7,2)) = 1575, \qquad
   \max_{\sigma \in \{\pm 1\}^{255}} \signCube_4(\sigma) = 6615,
 \]
-attained simultaneously across all $120$ elliptic quadrics $\Qell(7,2) \subset \Wspace(7,2)$ by an explicit spike assignment. The lower bound combines triple double-counting ($\Wspace(7,2) \to \Qell(7,2) \to \Wspace(5,2) \to \Qell(5,2)$), $\Orth^-(6,2)$ orbit classification, a zero-search spectral projector and $4\times K_{3,3,3}$ analysis, $144$-bit SIMD DPLL trees, and $42$ integer $56\times 56$ Cholesky certificates over $\Sp(6,2)$. By hyperbolic-complement symplectic induction, we lift $\CD(\Wspace(7,2)) = 1575$ to a universal density bound $\rho_n \ge 5/17$ for all $n \ge 4$ alongside an all-$n$ triangle--line cocycle homomorphism. We also establish universal quantitative Welch separation for $n \neq 1,3$, Kramers elliptic-quadric stability ($F_4 \ge 32/17 + 33/10000$), and the general contextuality--magic bridge. A calibration appendix (explicitly building on our earlier $\mathrm{SO}(6)$ resolution of $n = 2$) provides an independent direct degree-$8$ Hermitian SOS verification of $F_2^* = 7/4$ on $\C^4$. All $28$ headline theorems are verified inside Lean~4's pure kernel (\texttt{v4.36.0}, $41$ files, $38{,}151$ lines) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+attained simultaneously across all $120$ elliptic quadrics $\Qell(7,2) \subset \Wspace(7,2)$ by an explicit spike assignment. The lower bound combines triple double-counting ($\Wspace(7,2) \to \Qell(7,2) \to \Wspace(5,2) \to \Qell(5,2)$), $\Orth^-(6,2)$ orbit classification, a zero-search spectral projector and $4\times K_{3,3,3}$ analysis, $144$-bit SIMD DPLL trees, and $42$ integer $56\times 56$ Cholesky certificates over $\Sp(6,2)$. By hyperbolic-complement symplectic induction, $\CD(\Wspace(7,2)) = 1575$ lifts as a corollary to the universal density bound $\rho_n \ge 5/17$ for all $n \ge 4$. We also establish universal quantitative Welch separation for $n \neq 1,3$, Kramers elliptic-quadric stability ($F_4 \ge 32/17 + 33/10000$), and the general contextuality--magic bridge. A calibration appendix (explicitly building on our earlier $\mathrm{SO}(6)$ resolution of $n = 2$) provides an independent direct degree-$8$ Hermitian SOS verification of $F_2^* = 7/4$ on $\C^4$. All $28$ audited declarations are verified inside Lean~4's pure kernel (\texttt{v4.36.0}, $41$ files, $38{,}151$ lines) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
 \end{abstract}
 
 \vspace*{-2.2ex}
@@ -174,13 +174,13 @@ This paper is the third installment in a series of pure-kernel Lean~4 investigat
   \item \textbf{Paper~2 ($n \ge 3$ Pauli-MUB non-existence~\cite{ye2026multiqubitmub}):} Liu, Low, and Yin~\cite{liu2026maximal} further conjectured that Pauli-covariant MUB fiducials (which would attain $F_n = 2 - 2^{-n}$) maximize $M_2$ for all $n \neq 1, 3$, while Damski et~al.~\cite{damski2026product} conjectured that $\omega_8$-phase product-WH MUB fiducials fail to exist for $n > 2$. Paper~2 proved that \emph{no} unrestricted Pauli-covariant MUB fiducial and no Alltop phase function on $\F_2^n$ exists for any $n \ge 3$, proving $F_n(\ket{\psi}) > 2 - 2^{-n}$ for all phase states and Lagrangian-annihilated states, and identifying a $\GL(4,\F_2)$-invariant cubic spike state $\ket{\psi_4(s^*)}$ with $F_4 \approx 2.150520$.
 \end{itemize}
 
-Crucially, however, ruling out Pauli-covariant MUB fiducials does \emph{not} by itself establish that arbitrary non-equimodular pure states in $\CP^{15}$ satisfy $F_4(\ket{\psi}) > 31/16 = 1.9375$: for general states in $\CP^{15}$, the only previously rigorous lower bound was the Welch floor $32/17 \approx 1.882353$ (see Paper~2~\cite[Open Problem~2]{ye2026multiqubitmub}). Indeed, as we explain in \Cref{sec:welch-kramers-bridge}, standard $6$-copy Clifford-symmetrized PPT semidefinite relaxations hit a sharp barrier at $32/17$ for all $n \ge 3$, and even the exact four-qubit Pauli contextuality degree combined with global $\ell_1$-H\"older bounds stalls at $F_4 \ge 1.931534 < 31/16$.
+Crucially, however, ruling out Pauli-covariant MUB fiducials does \emph{not} by itself establish that arbitrary non-equimodular pure states in $\CP^{15}$ satisfy $F_4(\ket{\psi}) > 31/16 = 1.9375$: for general states in $\CP^{15}$, the only previously rigorous lower bound was the Welch floor $32/17 \approx 1.882353$ (see Paper~2~\cite[Open Problem~2]{ye2026multiqubitmub}). Indeed, as we show in \Cref{sec:welch-kramers-bridge}, even combining the exact four-qubit Pauli contextuality degree $\CD(\Wspace(7,2)) = 1575$ with the sharp global $\ell_1$-H\"older spectral bound stalls at $F_4 \ge 1.931534 < 31/16$.
 
-In this work, we overcome both obstructions unconditionally. We establish a quantitative algebraic bridge from \emph{state-independent Pauli contextuality}---quantified by the contextuality degree of the binary symplectic polar space $\Wspace(2n-1,2)$~\cite{saniga2007multiple,deboutray2022contextuality,muller2024new,muller2025heuristic}---to lower bounds on $F_n(\ket{\psi})$, prove the exact four-qubit contextuality degrees $\CD(\Qell(7,2)) = 315$ and $\CD(\Wspace(7,2)) = 1575$ end-to-end inside Lean~4's kernel, and couple that combinatorial bound with a character-averaged exterior spectral inequality, self-dual coset Pythagoras identities, a $2$-dimensional Bessel inequality, unified symplectic Tur\'an theory on $\F_2^8$, and a $174$-leaf pure-integer adaptive certificate tree to prove $F_4(\ket{\psi}) > 31/16$ unconditionally for \emph{every} four-qubit pure state.
+In this work, we overcome this obstruction unconditionally. We establish a quantitative algebraic bridge from \emph{state-independent Pauli contextuality}---quantified by the contextuality degree of the binary symplectic polar space $\Wspace(2n-1,2)$~\cite{saniga2007multiple,deboutray2022contextuality,muller2024new,muller2025heuristic}---to lower bounds on $F_n(\ket{\psi})$, prove the exact four-qubit contextuality degrees $\CD(\Qell(7,2)) = 315$ and $\CD(\Wspace(7,2)) = 1575$ end-to-end inside Lean~4's kernel, and couple that combinatorial bound with a character-averaged exterior spectral inequality, self-dual coset Pythagoras identities, a $2$-dimensional Bessel inequality, unified symplectic Tur\'an theory on $\F_2^8$, and a $174$-leaf pure-integer adaptive certificate tree to prove $F_4(\ket{\psi}) > 31/16$ unconditionally for \emph{every} four-qubit pure state.
 
 \subsection{Main results}\label{sec:main-results}
 
-All four headline theorems below (spanning $28$ audited declarations) are formalized and machine-checked in Lean~4 (\texttt{v4.36.0}) with zero \lean{sorry}, zero \lean{native\_decide}, and standard foundational axioms only (\Cref{tab:lean-map}).
+All headline results below (three main theorems, one universal corollary, and the calibration proposition, spanning $28$ audited declarations) are formalized and machine-checked in Lean~4 (\texttt{v4.36.0}) with zero \lean{sorry}, zero \lean{native\_decide}, and standard foundational axioms only (\Cref{tab:lean-map}).
 
 \begin{maintheorem}[Unconditional four-qubit magic separation past the MUB bound]\label{thm:f4-gt-mub}
 For every normalized four-qubit pure quantum state $\ket{\psi} \in (\C^2)^{\otimes 4}$, the Pauli fourth moment satisfies the unconditional strict separation
@@ -220,7 +220,7 @@ for every unit state $\ket{\psi} \in (\C^2)^{\otimes 4}$ (\lean{pauliMoment4\_fo
   % Kramers at x=1.08
   \draw[very thick, Amber] (1.08, -0.34) -- (1.08, 0.14);
   \draw[thin, Amber] (1.08, -0.34) -- (1.45, -0.82);
-  \node[below, align=center, font=\scriptsize, Amber] at (1.45, -0.84) {\textbf{Kramers $\Qell(7,2)$}\\$\ge 32/17 + 0.0033$\\($1.8857$, $57\times$ boost)};
+  \node[below, align=center, font=\scriptsize, Amber] at (1.45, -0.84) {\textbf{Kramers $\Qell(7,2)$}\\$\ge 32/17 + 0.0033$\\($1.8857$, \Cref{thm:welch-kramers-bridge})};
 
   % Contextuality bridge at x=5.45
   \draw[very thick, Navy] (5.45, -0.36) -- (5.45, 0.14);
@@ -229,7 +229,7 @@ for every unit state $\ket{\psi} \in (\C^2)^{\otimes 4}$ (\lean{pauliMoment4\_fo
 
   % MUB threshold at x=6.20
   \draw[very thick, Teal] (6.20, -0.46) -- (6.20, 0.46);
-  \node[above, align=center, font=\scriptsize, Teal] at (6.20, 0.50) {\textbf{MUB threshold (beaten!)}\\$F_4 > 31/16 = 1.9375$\\(\Cref{thm:f4-gt-mub}, unconditional)};
+  \node[above, align=center, font=\scriptsize, Teal] at (6.20, 0.50) {\textbf{MUB threshold (exceeded)}\\$F_4 > 31/16 = 1.9375$\\(\Cref{thm:f4-gt-mub}, unconditional)};
 
   % Double arrow cleanly centered above ticks inside forbidden zone
   \draw[<->, semithick, Crimson!85!black] (0.76, 0.20) -- (6.14, 0.20)
@@ -267,33 +267,25 @@ Let $\Wspace(7,2)$ be the four-qubit binary symplectic polar space ($255$ points
     \max_{\sigma : \F_2^8 \setminus \{0\} \to \{\pm 1\}} \signCube_4(\sigma) = 6615
   \]
   (\lean{signCubeSum\_four\_le\_6615}, \lean{signCubeSum\_four\_max\_eq\_6615}).
-  \item \textbf{Simultaneous explicit attainment:} All three extrema are attained simultaneously by the explicit spike sign assignment $\operatorname{spikeSign}_4(a, b) = +1$ if $a = 0$ or $b = 0$ and $-1$ otherwise, which frustrates exactly $315$ lines in \emph{every one} of the $120$ elliptic quadrics (\lean{frustPairs\_Qminus72\_spikeSign4}).
+  \item \textbf{Simultaneous explicit attainment:} In the operator convention $P_{(a,b)} = i^{a\cdot b \bmod 2} Z^b X^a$ of~\eqref{eq:pauli-apply}, all three extrema are attained simultaneously by the explicit spike sign assignment $\operatorname{spikeSign}_4(a, b) = +1$ if $a = 0$ or $b = 0$ and $-1$ otherwise, which frustrates exactly $315$ lines in \emph{every one} of the $120$ elliptic quadrics (\lean{frustPairs\_Qminus72\_spikeSign4}). In the standard tensor-product Pauli basis ($Y = iXZ$), the equivalent witness is $\operatorname{spikeSign}_4^{\mathrm{std}}(a,b) = (-1)^{w(w+1)/2}\operatorname{spikeSign}_4(a,b)$, where $w := \abs{\{j : a_j = b_j = 1\}}$ (\Cref{sec:symp-prelim}).
 \end{enumerate}
 \end{maintheorem}
 
-Our third main theorem lifts \Cref{thm:cd-exact} universally to all qubit counts $n \ge 4$ and formalizes an all-$n$ cocycle identity that underlies the spectral analysis of elliptic quadrics in arbitrary dimension.
+Combining \Cref{thm:cd-exact} with exact hyperbolic-pair double counting (which establishes the averaging monotonicity $\rho_{n+1} \ge \rho_n$; \Cref{sec:lift}) yields a universal frustration-density lower bound across all qubit counts $n \ge 4$:
 
-\begin{maintheorem}[Universal all-$n \ge 4$ symplectic density lift and triangle--line homomorphism]\label{thm:general-lift}
-The following identities and bounds hold across arbitrary qubit counts:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-  \item \textbf{All-$n$ triangle--line homomorphism:} For every $n \ge 1$ and every pairwise commuting triple $b_1, b_2, b_3 \in \F_2^{2n}$, with $a_1 = b_1 + b_2$ and $a_2 = b_2 + b_3$,
-  \begin{equation}\label{eq:tri-line-hom}
-    \gamma(b_1, b_2)\,\gamma(b_2, b_3)\,\gamma(b_1, b_3) = \gamma(a_1, a_2)
-  \end{equation}
-  (\lean{general\_n\_triangle\_line\_bit}, \lean{general\_n\_triangle\_line\_homomorphism}).
-  \item \textbf{Universal frustration density $\rho_n \ge 5/17$ for all $n \ge 4$:} For every $n \ge 4$ and every sign assignment $s : \F_2^{2n} \setminus \{0\} \to \{\pm 1\}$, letting $L_n := \frac{1}{6}(2^{2n}-1)(2^{2n-1}-2)$ denote the total number of lines of $\Wspace(2n-1,2)$,
-  \begin{equation}\label{eq:rho-5-17}
-    \frac{\CD(\Wspace(2n-1,2))}{L_n} \;\ge\; \frac{5}{17} \approx 0.294118,
-    \qquad
-    \signCube_n(\sigma) \;\le\; \frac{7}{17}\cdot 3 L_n
-  \end{equation}
-  (\lean{frustPairs\_ge\_five\_seventeenths}, \lean{signCubeSum\_le\_seven\_seventeenths}).
-\end{enumerate}
-\end{maintheorem}
+\begin{maincorollary}[Universal all-$n \ge 4$ symplectic density lift]\label{cor:general-lift}
+For every $n \ge 4$ and every sign assignment $s : \F_2^{2n} \setminus \{0\} \to \{\pm 1\}$, letting $L_n := \frac{1}{6}(2^{2n}-1)(2^{2n-1}-2)$ denote the total number of lines of $\Wspace(2n-1,2)$,
+\begin{equation}\label{eq:rho-5-17}
+  \frac{\CD(\Wspace(2n-1,2))}{L_n} \;\ge\; \frac{5}{17} \approx 0.294118,
+  \qquad
+  \signCube_n(\sigma) \;\le\; \frac{7}{17}\cdot 3 L_n
+\end{equation}
+(\lean{frustPairs\_ge\_five\_seventeenths}, \lean{signCubeSum\_le\_seven\_seventeenths}).
+\end{maincorollary}
 
-\Cref{thm:general-lift}(ii) universally upgrades the unconditional frustration density lower bound for $\Wspace(2n-1,2)$ from the three-qubit doily-averaging constant $1/5 = 20\%$~\cite{muller2025heuristic} to $5/17 \approx 29.41\%$ across all $n \ge 4$ (equivalently tightening the classical noncontextuality correlation ceiling $1 - 2\rho_n$ from $3/5 = 0.600$ down to $7/17 \approx 0.412$).
+\Cref{cor:general-lift} universally upgrades the unconditional frustration density lower bound for $\Wspace(2n-1,2)$ from the two-qubit doily-averaging constant $1/5 = 20\%$ (from $GQ(2,2) \cong \Wspace(3,2)$)~\cite{muller2025heuristic} to $5/17 \approx 29.41\%$ across all $n \ge 4$ (equivalently tightening the classical noncontextuality correlation ceiling $1 - 2\rho_n$ from $3/5 = 0.600$ down to $7/17 \approx 0.412$).
 
-Our fourth main theorem collects the general-$n$ pure-state lower bounds and the universal contextuality-to-magic bridge formalized in \lean{GeneralLowerBound.lean}:
+Our third main theorem collects the general-$n$ pure-state lower bounds and the universal contextuality-to-magic bridge formalized in \lean{GeneralLowerBound.lean}:
 
 \begin{maintheorem}[Universal Welch separation, Kramers stability, and contextuality--magic bridge]\label{thm:welch-kramers-bridge}
 Let $n \ge 2$, $d = 2^n$, and let $\ket{\psi} \in (\C^2)^{\otimes n}$ be any unit pure state.
@@ -307,7 +299,7 @@ Let $n \ge 2$, $d = 2^n$, and let $\ket{\psi} \in (\C^2)^{\otimes n}$ be any uni
   \begin{equation}\label{eq:kramers-n4}
     F_4(\ket{\psi}) \;\ge\; \frac{32}{17} + \frac{33}{10000} > 1.88565
   \end{equation}
-  (\lean{pauliMoment4\_four\_ge\_kramers}), a $57\times$ improvement over the naive full-space gap above $32/17$.
+  (\lean{pauliMoment4\_four\_ge\_kramers}), an improvement of more than $4{,}400\times$ over the closed-form universal bound~\eqref{eq:welch-universal} at $n = 4$ (and $\approx 16\times$ over direct full-space $b(2-b)$ parity).
   \item \textbf{Universal contextuality-to-magic bridge:} Suppose $\signCube_n(\sigma) \le S_{\max}$ for every $\sigma : \F_2^{2n}\setminus\{0\} \to \{\pm 1\}$. If $y_0 \in [0, d]$ satisfies $y_0^2 / d < 2(d-1)$ and
   \begin{equation}\label{eq:bridge-gap}
     \frac{(d+1)^{3/2}}{2d}\left(\frac{3}{2}d y_0^2 + y_0^3 - \frac{3}{4d}y_0^4\right)
@@ -345,7 +337,7 @@ $\Wspace(5,2)$ & $63 / 315$ & $= 63$ ($\rho = 1/5$)~\cite{muller2024new} & --- &
 $\Qhyp(7,2)$ & $135 / 1575$ & $\le 500$~\cite{muller2024new}; $\le 315$~\cite{muller2025heuristic} & $= 315$ ($\rho = 1/5$)~\cite{li2026hyperbolic} & Hand doily avg.\ + Lean~4 + SAT/DRAT classification of $240$ $\DW(5,2)$ optima~\cite{li2026hyperbolic} \\
 $\Qell(7,2)$ & $119 / 1071$ & $\le 351$~\cite{muller2024new}; $\le 315$~\cite{muller2025heuristic} & $\ge 215$~\cite{li2026hyperbolic}; $= 315$~\cite{jonah2026answers}; \textbf{$= 315$ (Thm.~\ref{thm:cd-exact})} & Jonah~\cite{jonah2026answers}: C census + Bareiss + Python (Aqora); \textbf{this work}: first end-to-end pure-kernel Lean~4 proof ($\rho = 5/17$) \\
 $\Wspace(7,2)$ & $255 / 5355$ & $1071 \le d \le 1575$~\cite{muller2025heuristic} & $= 1575$~\cite{jonah2026answers}; \textbf{$= 1575$ (Thm.~\ref{thm:cd-exact})} & Follows from $\CD(\Qell(7,2)) = 315$ via $120/24$ double counting + explicit spike witness \\
-$\Wspace(2n\!-\!1,2)$ & $(4^n\!-\!1) / L_n$ & $\rho_n \ge 1/5$~\cite{muller2025heuristic} & \textbf{$\rho_n \ge 5/17$ ($\forall n \ge 4$, Thm.~\ref{thm:general-lift})} & Pure-kernel Lean~4 symplectic induction over hyperbolic complements \\
+$\Wspace(2n\!-\!1,2)$ & $(4^n\!-\!1) / L_n$ & $\rho_n \ge 1/5$~\cite{muller2025heuristic} & \textbf{$\rho_n \ge 5/17$ ($\forall n \ge 4$, Cor.~\ref{cor:general-lift})} & Pure-kernel Lean~4 symplectic induction over hyperbolic complements \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -355,7 +347,7 @@ Specifically:
   \item \textbf{Foundations and heuristic upper bounds (2022--2025):} de~Boutray et~al.~\cite{deboutray2022contextuality} introduced the contextuality degree for observable-based Kochen--Specker configurations in $\Wspace(2n-1,2)$. Muller et~al.~\cite{muller2024new} determined the exact three-qubit values $\CD(\Wspace(5,2)) = 63$, $\CD(\Qhyp(5,2)) = 21$, $\CD(\Qell(5,2)) = 9$, and obtained initial four-qubit SAT upper bounds $\CD(\Qhyp(7,2)) \le 500$ and $\CD(\Qell(7,2)) \le 351$. Subsequently, Muller, Saniga, Giorgetti, Holweck, and Kelleher~\cite{muller2025heuristic} developed a fast heuristic search yielding upper bounds $\CD(\Qell(7,2)) \le 315$, $\CD(\Qhyp(7,2)) \le 315$, and $\CD(\Wspace(7,2)) \le 1575$, while establishing the doily-averaging lower bound $\CD(\Wspace(2n-1,2)) \ge L_n/5$ (giving $1071 \le \CD(\Wspace(7,2)) \le 1575$ at $n = 4$).
   \item \textbf{Resolution of the \emph{hyperbolic} quadric $\Qhyp(7,2)$ (October 19, 2026):} Li, Gupta, and Ganesh~\cite{li2026hyperbolic} proved Muller et~al.'s conjecture for the four-qubit \emph{hyperbolic} quadric $\Qhyp(7,2)$ ($135$ points, $1{,}575$ lines): because every doily $GQ(2,2) \subset \Qhyp(7,2)$ violates at least $3$ of its $15$ lines, averaging over doilies gives $\CD(\Qhyp(7,2)) \ge 1575/5 = 315$ (matching the upper bound with density $1/5$), and a SAT/DRAT enumeration classified all $240$ optimal sets ($\cong \DW(5,2)$). Their general doily bound $\CD(\mathcal{Q}^\pm) \ge \lceil L/5 \rceil$ gives only $\lceil 1071/5 \rceil = 215$ on the \emph{elliptic} quadric $\Qell(7,2)$, and they explicitly posed $\CD(\Qell(7,2))$ and $\CD(\Wspace(7,2))$ as Open Problem~1 in~\cite[\S11]{li2026hyperbolic}.
   \item \textbf{Independent computer-assisted preprint on $\Qell(7,2)$ and $\Wspace(7,2)$ (October 20, 2026):} Immediately following~\cite{li2026hyperbolic}, Brent~W.~Jonah posted a preprint on Aqora~\cite{jonah2026answers} announcing a computer-assisted proof (using an exhaustive C census, integer Bareiss elimination, and a standard-library Python verifier, without formal proof-assistant verification) that $\CD(\Qell(7,2)) = 315$ and $\CD(\Wspace(7,2)) = 1575$ (together with $\CD(\Qhyp(9,2)) = 6975$).
-  \item \textbf{Distinctive contributions of the present work:} Independently of~\cite{jonah2026answers}, we provide: (a)~the \emph{first end-to-end pure-kernel Lean~4 formalization} of $\CD(\Qell(7,2)) = 315$, $\CD(\Wspace(7,2)) = 1575$, and $\max_\sigma \signCube_4(\sigma) = 6615$, replacing external C/SAT/Bareiss trust bases with a pure-kernel verification of $\Orth^-(6,2)$ classification, zero-search spectral projection, $144$-bit SIMD DPLL soundness, and $42$ integer Cholesky certificates; (b)~the universal all-$n \ge 4$ symplectic lift $\rho_n \ge 5/17$ and all-$n$ triangle--line cocycle homomorphism (\Cref{thm:general-lift}); and (c)~the quantum-information payoff that motivated this development---the \emph{first unconditional proof} that $F_4(\ket{\psi}) > 31/16$ for every four-qubit pure state across all of $\CP^{15}$ (\Cref{thm:f4-gt-mub}), together with the general Welch, Kramers, and contextuality-bridge theorems (\Cref{thm:welch-kramers-bridge}).
+  \item \textbf{Distinctive contributions of the present work:} Independently of~\cite{jonah2026answers}, we provide: (a)~the \emph{first end-to-end pure-kernel Lean~4 formalization} of $\CD(\Qell(7,2)) = 315$, $\CD(\Wspace(7,2)) = 1575$, and $\max_\sigma \signCube_4(\sigma) = 6615$, replacing external C/SAT/Bareiss trust bases with a pure-kernel verification of $\Orth^-(6,2)$ classification, zero-search spectral projection, $144$-bit SIMD DPLL soundness, and $42$ integer Cholesky certificates; (b)~the formalized all-$n \ge 4$ symplectic density lift $\rho_n \ge 5/17$ (\Cref{cor:general-lift}) and all-$n$ triangle--line cocycle identity (\Cref{lem:tri-line}); and (c)~the quantum-information payoff that motivated this development---the \emph{first unconditional proof} that $F_4(\ket{\psi}) > 31/16$ for every four-qubit pure state across all of $\CP^{15}$ (\Cref{thm:f4-gt-mub}), together with the general Welch, Kramers, and contextuality-bridge theorems (\Cref{thm:welch-kramers-bridge}).
 \end{enumerate}
 
 % ==============================================================================
@@ -375,7 +367,13 @@ Note that $Q_0(p + q) = Q_0(p) + Q_0(q) + \omega(p, q)$. For each $p = (a, b) \i
   (P_{(a,b)}\psi)(x) := i^{a \cdot b \bmod 2}\,(-1)^{b \cdot x}\,\psi(x + a)
   \qquad (x \in \F_2^n),
 \end{equation}
-where $i^{a \cdot b \bmod 2}$ is $1$ when $Q_0(a,b) = 0$ and $i$ when $Q_0(a,b) = 1$, matching the standard Hermitian convention $P_{(1,1)} = Y = iXZ$. Two Pauli operators $P_p, P_q$ commute if and only if $\omega(p, q) = 0$ and anticommute if and only if $\omega(p, q) = 1$. Whenever $\omega(p, q) = 0$, their product satisfies
+where $i^{a \cdot b \bmod 2}$ is $1$ when $Q_0(a,b) = 0$ and $i$ when $Q_0(a,b) = 1$, i.e., $P_{(a,b)} = i^{a \cdot b \bmod 2} Z^b X^a$ (so for $n = 1$, $P_{(1,1)} = iZX = -Y$, where $Y = iXZ$ is the standard Pauli matrix). Writing $P_{(a,b)}^{\mathrm{std}} := \bigotimes_{j=1}^n \sigma_{(a_j, b_j)}$ (with $\sigma_{(0,0)} = I$, $\sigma_{(1,0)} = X$, $\sigma_{(0,1)} = Z$, $\sigma_{(1,1)} = Y = -iZX$) for the standard tensor-product Pauli basis and $w(a,b) := \abs{\{j : a_j = b_j = 1\}}$ for the number of $Y$ factors, we have
+\[
+  P_{(a,b)} = \varepsilon(a,b)\, P_{(a,b)}^{\mathrm{std}},
+  \qquad
+  \varepsilon(a,b) := (-1)^{w(a,b)(w(a,b)+1)/2} \in \{\pm 1\}
+\]
+(equal to $-1$ iff $w(a,b) \equiv 1, 2 \pmod 4$). Because this entrywise sign re-indexing leaves $F_n(\ket{\psi})$ invariant and maps any sign assignment $s$ bijectively to $s^{\mathrm{std}}(a,b) = \varepsilon(a,b)\,s(a,b)$ preserving every line's frustration, all contextuality degrees $\CD(\mathcal{G})$ are convention-independent; explicit cocycle bits $\gamma_{\mathrm{bit}}$ and sign witnesses below follow~\eqref{eq:pauli-apply} and translate to $P^{\mathrm{std}}$ via $\varepsilon(a,b)$. Two Pauli operators $P_p, P_q$ commute if and only if $\omega(p, q) = 0$ and anticommute if and only if $\omega(p, q) = 1$. Whenever $\omega(p, q) = 0$, their product satisfies
 \begin{equation}\label{eq:pauli-gamma}
   P_p P_q = \gamma(p, q)\, P_{p+q},
   \qquad
@@ -400,12 +398,15 @@ Because $Q_c(p+q) = Q_c(p) + Q_c(q) + \omega(p,q)$, both $\Qell_c$ and $\Qhyp_c$
 
 \subsection{Symplectic transvections, frustration pairs, and sign-cube sums}\label{sec:transv-prelim}
 
-For any $u \in \F_2^{2n}$, the \emph{symplectic transvection} $T_u : \F_2^{2n} \to \F_2^{2n}$ defined by $T_u(p) := p + \omega(u, p)\,u$ is an involution in $\Sp(2n,2)$ ($\omega(T_u p, T_u q) = \omega(p, q)$). Crucially, $T_u$ lifts directly to a sign-preserving automorphism of Pauli frustration: in \lean{FourQubitContextualityCore.lean} we define for any sign assignment $s : \F_2^{2n} \to \Z$ (\lean{IsSignAssign s}: $s(0)=0$ and $s(p) \in \{\pm 1\}$ for $p \neq 0$) the transported assignment
+For any $u \in \F_2^{2n}$, the \emph{symplectic transvection} $T_u : \F_2^{2n} \to \F_2^{2n}$ defined by $T_u(p) := p + \omega(u, p)\,u$ is an involution in $\Sp(2n,2)$ ($\omega(T_u p, T_u q) = \omega(p, q)$). Crucially, $T_u$ lifts directly to a sign-preserving automorphism of Pauli frustration: in \lean{FourQubitContextualityCore.lean} we define for any sign assignment $s : \F_2^{2n} \to \Z$ (\lean{IsSignAssign s}: $s(0)=0$ and $s(p) \in \{\pm 1\}$ for $p \neq 0$) the transported assignment $(\operatorname{applyTransv}_u s)(p) := (-1)^{\tau(u, p)}\, s(T_u p)$, where for $u = (a,b)$ and $p = (a',b')$,
 \[
-  (\operatorname{applyTransv}_u s)(p) := (-1)^{\omega(u,p)\,\gamma_{\mathrm{bit}}(u, p+u)}\, s(T_u p)
-  \qquad \text{(up to the exact }\Z_2\text{ transvection cocycle)},
+  \tau(u, p) :=
+  \begin{cases}
+    0 & \text{if } \omega(u, p) = 0, \\
+    Q_0(u) + Q_0(p) + Q_0(u)Q_0(p) + a \cdot b' \in \F_2 & \text{if } \omega(u, p) = 1,
+  \end{cases}
 \]
-which preserves the frustration bit of every commuting line (\lean{frustPairs\_applyTransv}). Moreover, if $Q_c(u) = 1$, then $Q_c(T_u p) = Q_c(p)$, so $T_u$ generates the orthogonal stabilizer $\Orth^-(2n,2)$ of $\Qell_c$; if $Q_c(u) = 0$, then $Q_c(T_u p) = Q_{c+u}(p)$, allowing transvections to act transitively on all elliptic centers. Similarly, a \emph{gauge shift} $g \in \F_2^{2n}$ acts by $(\operatorname{applyGauge}_g s)(p) := (-1)^{\omega(g, p)} s(p)$ and leaves every line's frustration invariant since $\omega(g, p) + \omega(g, q) + \omega(g, p+q) = 0$.
+which preserves the frustration bit of every commuting line (\lean{transvBit\_cocycle}, \lean{frustPairs\_applyTransv}). Moreover, if $Q_c(u) = 1$, then $Q_c(T_u p) = Q_c(p)$, so $T_u$ generates the orthogonal stabilizer $\Orth^-(2n,2)$ of $\Qell_c$; if $Q_c(u) = 0$, then $Q_c(T_u p) = Q_{c+u}(p)$, allowing transvections to act transitively on all elliptic centers. Similarly, a \emph{gauge shift} $g \in \F_2^{2n}$ acts by $(\operatorname{applyGauge}_g s)(p) := (-1)^{\omega(g, p)} s(p)$ and leaves every line's frustration invariant since $\omega(g, p) + \omega(g, q) + \omega(g, p+q) = 0$.
 
 For any finite point set $S \subseteq \F_2^{2n} \setminus \{0\}$, our Lean library counts \emph{ordered} frustrated commuting pairs:
 \begin{equation}\label{eq:frustpairs-def}
@@ -472,18 +473,26 @@ Let $\ket{\psi} \in (\C^2)^{\otimes n}$ be a unit state ($n \ge 2$). Then:
 \end{lemma}
 
 \begin{proof}[Proof sketch]
-In an orthonormal basis starting with $\ket{\psi}$, $\Delta$ has block form $\bigl(\begin{smallmatrix} a & v^\dagger \\ v & B \end{smallmatrix}\bigr)$, so $E_1 = \bigl(\begin{smallmatrix} -da & 0 \\ 0 & dB \end{smallmatrix}\bigr)$ cancels the off-diagonal blocks identically; the matrix-free identity in (i) follows directly by expanding $\Tr(E_1^2)$ via $\rho^2 = \rho$ and using $\norm{\Delta\ket{\psi}}_2^2 \ge \expval{\psi}{\Delta}^2$. Identity~\eqref{eq:frob-E-exact} follows from~\eqref{eq:pauli-gamma} and Parseval for $P_q$. For~\eqref{eq:tr3-gap}, note that $a = \expval{\psi}{\Delta} = \sum_{p \neq 0} \delta_p c_p = \frac{1}{2}D^2 = \frac{y^2}{2d}$ (since $\sum c_p^2 = d-1 = \sum r^2$), so $1 - \Tr(\tilde{\rho}^3) = \frac{3}{d^2}\Tr(\rho\Delta^2) - \frac{3}{d}\Tr(\rho\Delta) + \frac{1}{d^3}\Tr(\Delta^3)$ simplifies via $\Tr(\rho\Delta^2) = \norm{\Delta\ket{\psi}}_2^2 \le \frac{1}{2}(\frob{\Delta}^2 + a^2)$ and $\abs{\Tr(\Delta^3)} \le \frob{\Delta}^3$ to the quartic bound in $y$ (\lean{full\_space\_stability\_package}).
+In an orthonormal basis starting with $\ket{\psi}$, $\Delta$ has block form $\bigl(\begin{smallmatrix} a & v^\dagger \\ v & B \end{smallmatrix}\bigr)$, so $E_1 = \bigl(\begin{smallmatrix} -da & 0 \\ 0 & dB \end{smallmatrix}\bigr)$ cancels the off-diagonal blocks identically; the matrix-free identity in (i) follows directly by expanding $\Tr(E_1^2)$ via $\rho^2 = \rho$ and using $\norm{\Delta\ket{\psi}}_2^2 \ge \expval{\psi}{\Delta}^2$. Identity~\eqref{eq:frob-E-exact} follows from~\eqref{eq:pauli-gamma} and Parseval for $P_q$. For~\eqref{eq:tr3-gap}, note that $a = \expval{\psi}{\Delta} = \sum_{p \neq 0} \delta_p c_p = \frac{1}{2}D^2 = \frac{y^2}{2d}$ (since $\sum c_p^2 = d-1 = \sum r^2$). Expanding $\Tr((\rho - \Delta/d)^3)$ via $\rho^2 = \rho$ gives
+\[
+  1 - \Tr(\tilde{\rho}^3) = \frac{3}{d}\Tr(\rho\Delta) - \frac{3}{d^2}\Tr(\rho\Delta^2) + \frac{1}{d^3}\Tr(\Delta^3).
+\]
+Substituting $\Tr(\rho\Delta) = a = \frac{y^2}{2d}$, the Cauchy--Schwarz lower bound $\Tr(\rho\Delta^2) = \norm{\Delta\ket{\psi}}_2^2 \ge \expval{\psi}{\Delta}^2 = a^2 = \frac{y^4}{4d^2}$, and $\Tr(\Delta^3) \le \frob{\Delta}^3 = y^3$ yields $1 - \Tr(\tilde{\rho}^3) \le \frac{3y^2}{2d^2} + \frac{y^3}{d^3} - \frac{3y^4}{4d^4}$, which gives~\eqref{eq:tr3-gap} (\lean{full\_space\_stability\_package}).
 \end{proof}
 
-Why does~\eqref{eq:frob-E-exact} force a strictly positive lower bound for every $n \in \{2\} \cup \{4, 5, \dots\}$? Observe that $\mu = (\frac{d}{2}-1)\sqrt{d+1}$ is an integer if and only if $d + 1 = 2^n + 1$ is a perfect square, which happens among $n \ge 2$ \emph{uniquely} at $n = 3$ ($2^3 + 1 = 3^2$, the Hoggar SIC): indeed, $2^n = (s-1)(s+1)$ with $\gcd(s-1, s+1) = 2$ forces $s-1 = 2$, $s+1 = 4$, hence $n = 3$. For every $n \in \{2\} \cup \{4, 5, \dots\}$, let $m \in 2\Z + 1$ be the largest odd integer $\le \mu$ and $b := \mu - m \in (0, 2)$. Since $(x - m)(x - m - 2) \ge 0$ for every odd integer $x_q = \sigma_q T_q(\sigma)$, summing over $q \neq 0$ and applying $\sum_{q \neq 0} (x_q - \mu) \le 0$ from $\Tr(\tilde{\rho}^3) \le 1$ yields the $b(2-b)$ parity upgrade
+Why does~\eqref{eq:frob-E-exact} force a strictly positive lower bound for every $n \in \{2\} \cup \{4, 5, \dots\}$? Observe that $\mu = (\frac{d}{2}-1)\sqrt{d+1}$ is an integer if and only if $d + 1 = 2^n + 1$ is a perfect square, which happens among $n \ge 2$ \emph{uniquely} at $n = 3$ ($2^3 + 1 = 3^2$, the Hoggar SIC): indeed, $2^n = (s-1)(s+1)$ with $\gcd(s-1, s+1) = 2$ forces $s-1 = 2$, $s+1 = 4$, hence $n = 3$. For every $n \in \{2\} \cup \{4, 5, \dots\}$ and every odd integer $m = 2k + 1$, both $\mu^2 = (2^{n-1}-1)^2(2^n+1)$ and $m^2$ are integers congruent to $1 \pmod 4$, and $\mu^2 \neq m^2$ since $2^n + 1$ is not a square; hence $\abs{\mu^2 - m^2} \ge 4$ (\lean{odd\_sq\_dist\_ge\_four}). Whenever $\abs{m - \mu} < 1$, we have $\abs{m + \mu} \le 2\mu + 1 \le d\sqrt{d+1}$, so
 \[
-  \sum_{q \neq 0} (x_q - \mu)^2 \;\ge\; (d^2 - 1)\,b(2-b) + 2(1-b)\sum_{q \neq 0}(x_q - \mu).
+  \abs{m - \mu} = \frac{\abs{m^2 - \mu^2}}{\abs{m + \mu}} \;\ge\; \frac{4}{d\sqrt{d+1}},
 \]
-Furthermore, for even $n \ge 4$ we have $2^n < 2^n + 1 < (2^{n/2}+1)^2$, while for odd $n \ge 5$ the irrationality of $\sqrt{2^n+1}$ gives an explicit distance $\min_{k \in 2\Z+1} \abs{\mu - k} \ge \frac{1}{2d}$ uniformly across all $n \neq 1, 3$. Combining~\eqref{eq:frob-E-exact} with $\frob{E} \le d^{3/2}D + dD^2$ and $F_n - \frac{2d}{d+1} = \sum_{p \neq 0}(c_p^2 - r^2)^2 \ge \frac{D^2}{d+1}$ establishes~\eqref{eq:welch-universal} (\lean{pauliMoment4\_ge\_welch\_add\_universal}) and therefore yields a self-contained, matrix-free proof of Godsil--Roy's theorem (\lean{no\_pauli\_sic\_all}). At $n = 2$, the $b(2-b)$ upgrade directly certifies $F_2 \ge 8/5 + 34/1000 = 1.634$ (\lean{pauliMoment4\_two\_ge}).
+which holds trivially when $\abs{m - \mu} \ge 1$ as well. Thus $(x_q - \mu)^2 \ge \frac{16}{d^2(d+1)}$ for every $q \neq 0$ (where $x_q := \sigma_q T_q(\sigma) \in 2\Z+1$). Summing over $q \neq 0$, combining~\eqref{eq:frob-E-exact} with $\frob{E} \le d^{3/2}D + dD^2$ (splitting $y \le d$ versus $y > d$), and applying $F_n - \frac{2d}{d+1} = \sum_{p \neq 0}(c_p^2 - r^2)^2 \ge \frac{D^2}{d+1}$ establishes~\eqref{eq:welch-universal} (\lean{pauliMoment4\_ge\_welch\_add\_universal}) and yields a self-contained, matrix-free proof of Godsil--Roy's theorem (\lean{no\_pauli\_sic\_all}). For sharper fixed-$n$ constants, letting $m \in 2\Z + 1$ be the largest odd integer $\le \mu$ and $b := \mu - m \in (0, 2)$, the identity $(x - m)(x - m - 2) \ge 0$ for odd $x$ together with $\sum_{q \neq 0} (x_q - \mu) \le 0$ (from $\Tr(\tilde{\rho}^3) \le 1$) yields the $b(2-b)$ parity upgrade
+\[
+  \sum_{q \neq 0} (x_q - \mu)^2 \;\ge\; (d^2 - 1)\,b(2-b) + 2(1-b)\sum_{q \neq 0}(x_q - \mu),
+\]
+which at $n = 2$ directly certifies $F_2 \ge 8/5 + 34/1000 = 1.634$ (\lean{pauliMoment4\_two\_ge}).
 
 \subsection{Kramers antiunitary degeneracy on elliptic quadrics \texorpdfstring{$\Qell(7,2)$}{Q-(7,2)}}\label{sec:kramers}
 
-At $n = 4$, the universal full-space bound gives $F_4 \ge 32/17 + 5.7\times 10^{-5}$. A $57$-fold boost comes from exploiting \emph{Kramers time-reversal symmetry} on the $120$ elliptic quadrics $\Qell_c(7,2)$.
+At $n = 4$, the closed-form universal bound~\eqref{eq:welch-universal} gives $F_4 \ge 32/17 + 7.45 \times 10^{-7}$ (and applying the full-space $b(2-b)$ parity refinement directly at $n = 4$ yields only $\approx 32/17 + 2.0 \times 10^{-4}$). A substantial boost---over $4{,}400\times$ above~\eqref{eq:welch-universal} and $\approx 16\times$ above full-space parity---comes from exploiting \emph{Kramers time-reversal symmetry} on the $120$ elliptic quadrics $\Qell_c(7,2)$.
 
 For any $c \in \F_2^{2n}$ with $Q_0(c) = 1$, $P_c$ contains an odd number of Pauli $Y$ factors and is therefore skew-symmetric ($P_c^T = -P_c$). Consequently, the antiunitary operator $\Theta_c := P_c \circ K$ (where $K$ is entrywise complex conjugation in the computational basis) satisfies $\Theta_c^2 = -I$. (By contrast, centers with $Q_0(c) = 0$---corresponding to hyperbolic quadrics $\Qhyp_c$---give $\Theta_c^2 = +I$ and admit no Kramers orthogonality.) Thus for \emph{every} unit state $\ket{\psi}$, the Kramers partner $\ket{\tilde{\psi}} := \Theta_c\ket{\psi}$ is strictly orthogonal to $\ket{\psi}$ ($\braket{\psi}{\tilde{\psi}} = 0$) and has Pauli expectations $\expval{\tilde{\psi}}{P_p} = (-1)^{Q_c(p)} c_p$. Forming the rank-$2$ projector average
 \[
@@ -515,11 +524,11 @@ At $n = 4$ with $S_{\max} = 6615$ (\Cref{thm:cd-exact}), this matrix-free bridge
   L_1(\ket{\psi}) := \sum_{p \neq 0} \abs{c_p} = \expval{\psi}{S} \le \lambda_{\max}(S) \le 60.191836
 \end{equation}
 (certified rationally in \lean{pauli\_L1\_le\_of\_contextuality\_1575} as $L_1 \le 601919/10000 = 60.1919$).
-Even this sharp spectral bound, however, yields only $F_4 \ge 1 + 15^3 / 60.191836^2 \approx 1.931534 < 1.9375 = 31/16$---and indeed, the actual physical top eigenvector of $S_{\mathrm{spike}}$ attains $L_1 = 60.191836$ sharply! Likewise, $6$-copy Clifford-symmetrized PPT semidefinite relaxations~\cite{gross2021schur} remain feasible on the analytic continuation of the Hoggar SIC moments at $F_n = 2d/(d+1)$ for all $n \ge 3$ (\Cref{tab:bounds-ladder}). Breaking past $31/16$ therefore requires two decisive new engines: first, an unconditional pure-kernel proof of $\CD(\Wspace(7,2)) = 1575$ (\Cref{sec:cd-proof}); second, a localized Lagrangian spectral + symplectic Tur\'an + adaptive certificate framework exploiting the structural gap between near-MUB states and uniform spectra (\Cref{sec:f4-mub-proof}).
+Even this sharp spectral bound, however, yields only $F_4 \ge 1 + 15^3 / 60.191836^2 \approx 1.931534 < 1.9375 = 31/16$---and indeed, the actual physical top eigenvector of $S_{\mathrm{spike}}$ attains $L_1 = 60.191836$ sharply (\Cref{tab:bounds-ladder}). Breaking past $31/16$ therefore requires two new engines: first, an unconditional pure-kernel proof of $\CD(\Wspace(7,2)) = 1575$ (\Cref{sec:cd-proof}); second, a localized Lagrangian spectral + symplectic Tur\'an + adaptive certificate framework exploiting the structural gap between near-MUB states and uniform spectra (\Cref{sec:f4-mub-proof}).
 
 \begin{table}[htbp]
 \centering
-\caption{Progression of unconditional four-qubit Pauli fourth-moment lower bounds across $\CP^{15}$ (all Lean-verified rows audited in \leantab{Audit.lean}), alongside the $6$-copy Clifford-PPT barrier and the best known upper bound from Paper~2.}\label{tab:bounds-ladder}
+\caption{Progression of unconditional four-qubit Pauli fourth-moment lower bounds across $\CP^{15}$ (all lower-bound rows formalized in \leantab{FourQubitMagic}, either directly listed in \leantab{Audit.lean} or transitively invoked by \leantab{pauliMoment4\_four\_gt\_mub}), alongside the best known upper bound from Paper~2.}\label{tab:bounds-ladder}
 \smallskip
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -529,11 +538,10 @@ Even this sharp spectral bound, however, yields only $F_4 \ge 1 + 15^3 / 60.1918
 Method / Benchmark & Certified $F_4$ bound & Gap over $32/17$ & Lean~4 status \\
 \midrule
 Welch / SIC floor ($32/17$) & $1.882353$ & $0$ & Elementary Cauchy--Schwarz \\
-$6$-copy Clifford-PPT SDP (GNW $t=6$) & $1.882353$ & $0$ (barrier) & Analytic Hoggar continuation \\
 Universal parity (\Cref{thm:welch-kramers-bridge}(i)) & $1.882353 + 7.5\!\times\!10^{-7}$ & $> 0$ ($\forall n \neq 1, 3$) & \leantab{pauliMoment4\_ge\_welch\_add\_universal} \\
 Kramers $\Qell(7,2)$ (\Cref{thm:welch-kramers-bridge}(ii)) & $\ge 32/17 + 33/10000$ ($1.88565$) & $+3.30\!\times\!10^{-3}$ & \leantab{pauliMoment4\_four\_ge\_kramers} \\
 Contextuality bridge (matrix-free) & $\ge 193/100 = 1.930000$ & $+4.76\!\times\!10^{-2}$ & \leantab{pauliMoment4\_four\_ge\_193\_100} \\
-Global $\ell_1$-H\"older ($L_1 \le 60.191836$) & $\ge 1.931534$ ($< 31/16$) & $+4.92\!\times\!10^{-2}$ & \leantab{pauli\_L1\_le\_of\_contextuality\_1575} \\
+Global $\ell_1$-H\"older ($L_1 \le 60.191836$) & $\ge 1.931534$ ($< 31/16$) & $+4.92\!\times\!10^{-2}$ & \leantab{pauli\_L1\_le\_of\_contextuality\_1575} (used in Thm.~\ref{thm:f4-gt-mub}) \\
 \textbf{Adaptive spectral + Tur\'an (\Cref{thm:f4-gt-mub})} & \textbf{$> 31/16 = 1.937500$} & \textbf{$> +5.51\!\times\!10^{-2}$} & \leantab{pauliMoment4\_four\_gt\_mub} \\
 \midrule
 Cubic spike $\ket{\psi_4(s^*)}$ (Paper~2~\cite{ye2026multiqubitmub}) & $\le 2.150521$ ($\approx 2.150520$) & upper bound & \leantab{four\_qubit\_spike\_bound} (Paper~2) \\
@@ -573,7 +581,7 @@ To cross from $215$ to $315$, one must couple a three-qubit hyperplane section $
 
   \node[amberbox, right=0.45cm of o0, text width=3.95cm] (o1) {\textbf{Part 2b: Orbit 1 ($f_{27} = 12$)}\\(\leantab{FourQubitW52Orbit1a/b/c})\\$144$-bit SIMD DPLL + stab.\\$114$ canonical patterns\\$5{,}026$ splits $\Rightarrow$ $12$ hits};
 
-  \node[amberbox, right=0.45cm of o1, text width=3.95cm] (o2) {\textbf{Part 2a: Orbit 2 ($f_{27} = 13$)}\\(\leantab{FourQubitW52Orbit2a/b})\\$144$-bit SIMD DPLL + stab.\\$210$ canonical patterns\\$1{,}283$ splits $\Rightarrow$ \textbf{$0$ hits (killed!)}};
+  \node[amberbox, right=0.45cm of o1, text width=3.95cm] (o2) {\textbf{Part 2a: Orbit 2 ($f_{27} = 13$)}\\(\leantab{FourQubitW52Orbit2a/b})\\$144$-bit SIMD DPLL + stab.\\$210$ canonical patterns\\$1{,}283$ splits $\Rightarrow$ \textbf{$0$ hits (refuted)}};
 
   % Third row: Part 3 (42 certs) -> CD Exact (generous vertical clearance below o2)
   \node[tealbox, below=1.15cm of o1, xshift=-1.9cm, text width=6.1cm] (p3) {\textbf{Part 3: $42$ Integer $56 \times 56$ Cholesky Certificates}\\(\leantab{FourQubitCDCertEngine} + \leantab{Certs1..6})\\Diagonal-shifted SDP + slice/triangle cuts on $B_{56}$\\Pure-kernel \leantab{rfl} proves $f_Q \ge 315$ for all $42$ $\Sp(6,2)$ orbits};
@@ -596,7 +604,7 @@ To cross from $215$ to $315$, one must couple a three-qubit hyperplane section $
   \draw[arr] (p3.south) -- ++(0,-0.35) -| ($(p4.north)+(-2.2,0)$);
   \draw[arr] (exact.south) -- ++(0,-0.35) -| ($(p4.north)+(2.2,0)$);
 \end{tikzpicture}
-\caption{Complete end-to-end architecture of the pure-kernel Lean~4 proof establishing \Cref{thm:cd-exact,thm:general-lift,thm:f4-gt-mub} across $34$ core modules (zero \leantab{sorry}, zero \leantab{native\_decide}).}\label{fig:proof-arch}
+\caption{Complete end-to-end architecture of the pure-kernel Lean~4 proof establishing \Cref{thm:f4-gt-mub,thm:cd-exact} and \Cref{cor:general-lift} across $34$ core modules (zero \leantab{sorry}, zero \leantab{native\_decide}).}\label{fig:proof-arch}
 \end{figure}
 
 \subsection{Part 0: Triple double-counting and \texorpdfstring{$\Orth^{-}(8,2)$ / $\Sp(6,2)$}{O-(8,2) / Sp(6,2)} transitivity}\label{sec:part0}
@@ -640,7 +648,7 @@ Let $A_{27} = \Qell_{\texttt{0x09}}(5,2)$ and $B_{36} = \Wspace(5,2) \setminus A
 \]
 where $M_0$ is the $36 \times 36$ signed adjacency matrix of $G_{36}$ induced by \lean{rep27[0]}.
 
-Rather than running a DPLL search on $2^{36}$ extensions, \lean{FourQubit\allowbreak W52Orbit0.lean} and \lean{FourQubit\allowbreak W52Orbit0\allowbreak Soundness.lean} classify Orbit~0 with \emph{zero tree search} via a remarkable spectral projector identity: there exist three explicit $\pm 1$ vectors $u_0, u_1, u_2 \in \{\pm 1\}^{36}$ (forming a single orbit under the stabilizer of \lean{rep27[0]} in $\Orth^-(6,2)$) such that the integer matrix
+Rather than running a DPLL search on $2^{36}$ extensions, \lean{FourQubit\allowbreak W52Orbit0.lean} and \lean{FourQubit\allowbreak W52Orbit0\allowbreak Soundness.lean} classify Orbit~0 with \emph{zero tree search} via an exact spectral projector identity: there exist three explicit $\pm 1$ vectors $u_0, u_1, u_2 \in \{\pm 1\}^{36}$ (forming a single orbit under the stabilizer of \lean{rep27[0]} in $\Orth^-(6,2)$) such that the integer matrix
 \begin{equation}\label{eq:R36-proj}
   R_{36} := 18 I_{36} - 6 M_0 + \sum_{h=0}^{2} u_h u_h^T
   \qquad\text{satisfies}\qquad
@@ -650,7 +658,7 @@ Rather than running a DPLL search on $2^{36}$ extensions, \lean{FourQubit\allowb
 \[
   \sum_{h=0}^{2} (u_h \cdot x)^2 \;\ge\; 6\, x^T M_0 x - 18 \cdot 36 \;\ge\; 6 \cdot 208 - 648 = 600.
 \]
-Hence $\max_{h \in \{0,1,2\}} (u_h \cdot x)^2 \ge 200$, which forces $\abs{u_h \cdot x} \ge 16$ (since $u_h \cdot x \equiv 36 \equiv 0 \pmod 2$). Applying the stabilizer element mapping $u_h \mapsto u_0$ and negating $B_{36}$ if needed (\lean{flipB36}), the Hamming flip set $S := \{v \in B_{36} : x_v \neq (u_0)_v\}$ satisfies $k := \abs{S} \le (36 - 16)/2 = 10$!
+Hence $\max_{h \in \{0,1,2\}} (u_h \cdot x)^2 \ge 200$, which forces $\abs{u_h \cdot x} \ge 16$ (since $u_h \cdot x \equiv 36 \equiv 0 \pmod 2$). Applying the stabilizer element mapping $u_h \mapsto u_0$ and negating $B_{36}$ if needed (\lean{flipB36}), the Hamming flip set $S := \{v \in B_{36} : x_v \neq (u_0)_v\}$ satisfies $k := \abs{S} \le (36 - 16)/2 = 10$.
 
 Relative to the baseline $u_0$ (which achieves $f_A = 63$), flipping a set $S \subseteq B_{36}$ changes frustration according to the signed edges of $G_{36}$. Partitioning $B_{36}$ into four $9$-vertex blocks yields a decomposition of the negative-edge subgraph into $4 \times K_{3,3,3}$ and a $C_4$-free $3$-regular bipartite structure across blocks (\lean{FourQubitW52Orbit0Soundness.lean}):
 \begin{itemize}[leftmargin=1.8em]
@@ -687,7 +695,7 @@ Orbit 2 (\leantab{rep27[2]}) & $13$ & $144$-bit SIMD DPLL & $210$ patterns & $1{
 
 \subsection{Part 3: Forty-two \texorpdfstring{$56 \times 56$}{56 x 56} integer Cholesky certificates on \texorpdfstring{$B_{56}$}{B56}}\label{sec:part3}
 
-Every surviving $f_A \le 92$ slice maps under $\Sp(6,2)$ onto one of $42$ canonical representatives \lean{sp42Certs} (of type \lean{Fin 42 -> Cert56}) with $f_A \in [63, 92]$ (exact counts: one each at $f_A = 63, 72, 79, 81, 83, 87$; two each at $84, 86$; five at $88$; four at $89$; five at $90$; eight at $91$; ten at $92$). For a fixed slice assignment $s_A$ on $A \cong \Wspace(5,2)$, let $M(s_A) \in \{-1, 0, +1\}^{56 \times 56}$ be the signed adjacency matrix of the $27$-regular cross-line graph $G_B$ on $B_{56}$. By \Cref{thm:general-lift}(i), all $2{,}520$ triangles of $G_B$ ($8$ per line of $A$) satisfy $\gamma(b_1, b_2)\gamma(b_2, b_3)\gamma(b_1, b_3) = \gamma(a_1, a_2)$, giving the exact moments
+Every surviving $f_A \le 92$ slice maps under $\Sp(6,2)$ onto one of $42$ canonical representatives \lean{sp42Certs} (of type \lean{Fin 42 -> Cert56}) with $f_A \in [63, 92]$ (exact counts: one each at $f_A = 63, 72, 79, 81, 83, 87$; two each at $84, 86$; five at $88$; four at $89$; five at $90$; eight at $91$; ten at $92$). For a fixed slice assignment $s_A$ on $A \cong \Wspace(5,2)$, let $M(s_A) \in \{-1, 0, +1\}^{56 \times 56}$ be the signed adjacency matrix of the $27$-regular cross-line graph $G_B$ on $B_{56}$. By \Cref{lem:tri-line}, all $2{,}520$ triangles of $G_B$ ($8$ per line of $A$) satisfy $\gamma(b_1, b_2)\gamma(b_2, b_3)\gamma(b_1, b_3) = \gamma(a_1, a_2)$, giving the exact moments
 \[
   \Tr(M(s_A)) = 0, \qquad
   \Tr(M(s_A)^2) = 1512, \qquad
@@ -701,14 +709,14 @@ At the spike slice $s_A = s_{\mathrm{spike}}$ ($f_A = 63$), $M(s_A)$ has the two
 For asymmetric slices near $f_A \in [86, 92]$, however, eigenvector localization drops the unshifted spectral bound $f_A + (756 - 28\lambda_{\max}(M))/2$ to $303.06 < 315$. We close this gap cleanly using the Delorme--Poljak / Goemans--Williamson semidefinite dual~\cite{delorme1993laplacian,goemans1995improved} augmented with slice-minimality and odd-triangle cuts (\lean{FourQubitCDCertEngine.lean}):
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{Diagonal shifts ($\sum_{i=0}^{55} d_i = 0$):} Replacing $M$ by $M - \mathrm{diag}(d)$ leaves $s_B^T M s_B$ invariant since $s_{B,i}^2 = 1$, suppressing localized top eigenvectors.
-  \item \textbf{Hyperplane-slice minimality multipliers ($\alpha_k > 0$, $k < 135$):} Since $f_A(p_k) \ge f_A(c_0)$ for every other exterior slice $p_k$, each slice inequality adds a nonnegative multiple $\alpha_k \ge 0$ of a valid quadratic upper bound on edges of $G_B$ lying in $p_k^\perp$ (used on $14$ of the $42$ orbits, at most $35$ active slices per orbit).
-  \item \textbf{Frustrated-triangle cuts ($\beta_{a,b,c} > 0$):} On any triangle $\{a,b,c\} \subset B_{56}$ whose edge weights satisfy $w_{ab} w_{bc} w_{ac} = -1$, any $s_B \in \{\pm 1\}^{56}$ obeys $w_{ab} s_a s_b + w_{bc} s_b s_c + w_{ac} s_a s_c \le 1$, contributing a valid quadratic cut (needed on only $1$ of the $42$ orbits, with $192$ active triangles).
+  \item \textbf{Hyperplane-slice minimality multipliers ($\alpha_k \ge 0$, $k < 135$):} Since $f_A(p_k) \ge f_A(c_0)$ for every other exterior slice $p_k$, each slice inequality adds a nonnegative multiple $\alpha_k \ge 0$ of a valid quadratic upper bound on edges of $G_B$ lying in $p_k^\perp$ (used with $\alpha_k > 0$ on $14$ of the $42$ orbits, at most $35$ active slices per orbit).
+  \item \textbf{Frustrated-triangle cuts ($\beta_{a,b,c} \ge 0$):} On any triangle $\{a,b,c\} \subset B_{56}$ whose edge weights satisfy $w_{ab} w_{bc} w_{ac} = -1$, any $s_B \in \{\pm 1\}^{56}$ obeys $w_{ab} s_a s_b + w_{bc} s_b s_c + w_{ac} s_a s_c \le 1$, contributing a valid quadratic cut (needed with $\beta_{a,b,c} > 0$ on only $1$ of the $42$ orbits, with $192$ active triangles).
 \end{enumerate}
 For each of the $42$ orbits, \lean{checkCert56} verifies purely in integer arithmetic (zero floats, zero \lean{native\_decide}) that the shifted effective matrix $K^2 Q_{\mathrm{eff}} - L L^T$ (with lower-triangular integer Cholesky factor $L$ biased by \lean{QOFF}) is strictly diagonally dominant and that the dual objective satisfies $\mathrm{linI} + 56\mu < S(256 + 4 f_{A0})$, certifying $f_Q \ge 315$ (\lean{cd315\_of\_hits\_cert}).
 
 \subsection{Part 4: Exact equalities via pure algebraic spike counting}\label{sec:part4-exact}
 
-Combining Parts~0--3 establishes $\CD(\Qell_c(7,2)) \ge 315$ for all $120$ centers $c$ (\lean{frustPairs\_Qminus72\_ge\_315}) and hence $\CD(\Wspace(7,2)) \ge 1575$ via~\eqref{eq:dc-w72-qminus} (\lean{frustPairs\_W72\_ge\_1575}). To close both inequalities into exact equalities, consider the explicit spike sign assignment (\lean{FourQubitCDExact.lean})
+Combining Parts~0--3 establishes $\CD(\Qell_c(7,2)) \ge 315$ for all $120$ centers $c$ (\lean{frustPairs\_Qminus72\_ge\_315}) and hence $\CD(\Wspace(7,2)) \ge 1575$ via~\eqref{eq:dc-w72-qminus} (\lean{frustPairs\_W72\_ge\_1575}). To close both inequalities into exact equalities, consider the explicit spike sign assignment in the operator convention~\eqref{eq:pauli-apply} (\lean{FourQubitCDExact.lean}; translating to the standard tensor-product basis via $\varepsilon(a,b) = (-1)^{w(w+1)/2}$ as noted in \Cref{sec:symp-prelim}):
 \[
   \operatorname{spikeSign}_4(a, b) :=
   \begin{cases}
@@ -717,13 +725,13 @@ Combining Parts~0--3 establishes $\CD(\Qell_c(7,2)) \ge 315$ for all $120$ cente
     -1 & \text{if } a \neq 0 \text{ and } b \neq 0.
   \end{cases}
 \]
-Rather than evaluating $65{,}025$ pairs by kernel reduction, \lean{frustPairs\_W72\_spikeSign4} evaluates the sum purely algebraically by grouping over $(a_1, a_2) \in \F_2^4 \times \F_2^4$ and using elementary linear-functional fiber cardinalities ($\abs{\{v \in \F_2^4 : u \cdot v = c\}} = 8$ for $u \neq 0$, and $\abs{\{w : u \cdot w = c_1,\, v \cdot w = c_2\}} = 4$ for distinct nonzero $u, v$). The inner count over $(b_1, b_2)$ collapses into five closed-form regimes:
+Rather than evaluating $65{,}025$ pairs by kernel reduction, \lean{frustPairs\_W72\_spikeSign4} evaluates the sum purely algebraically by grouping over $(a_1, a_2) \in \F_2^4 \times \F_2^4$ and using elementary linear-functional fiber cardinalities ($\abs{\{v \in \F_2^4 : u \cdot v = c\}} = 8$ for $u \neq 0$, and $\abs{\{w : u \cdot w = c_1,\, v \cdot w = c_2\}} = 4$ for distinct nonzero $u, v$). The inner count over $(b_1, b_2)$ splits into five cases taking three distinct closed-form values:
 \[
   \mathrm{innerCount}(a_1, a_2) =
   \begin{cases}
     0 & (a_1 = a_2 = 0,\; 1\text{ pair}), \\
-    14 & (a_1 = 0,\, a_2 \neq 0;\text{ or }a_1 \neq 0,\, a_2 = 0;\text{ or }a_1 = a_2 \neq 0;\; 45\text{ pairs}), \\
-    42 & (a_1 \neq 0,\, a_2 \neq 0,\, a_1 \neq a_2;\; 210\text{ pairs}),
+    14 & (\text{exactly one of } a_1,\, a_2,\, a_1+a_2 \text{ is } 0:\; 3 \times 15 = 45\text{ pairs}), \\
+    42 & (a_1,\, a_2,\, a_1 + a_2 \text{ all nonzero}:\; 210\text{ pairs}),
   \end{cases}
 \]
 giving $\frustPairs(\Wspace(7,2), \operatorname{spikeSign}_4) = 0 + 45 \cdot 14 + 210 \cdot 42 = 630 + 8820 = 9450 = 1575 \times 6$. Substituting into~\eqref{eq:dc-w72-qminus} gives
@@ -733,31 +741,46 @@ giving $\frustPairs(\Wspace(7,2), \operatorname{spikeSign}_4) = 0 + 45 \cdot 14 
 Since every summand satisfies $\frustPairs(\Qell_c, \operatorname{spikeSign}_4) \ge 315 \times 6$ by \lean{frustPairs\_Qminus72\_ge\_315}, \emph{every single one} of the $120$ summands must attain exact equality $315 \times 6$ (\lean{frustPairs\_Qminus72\_spikeSign4}). Together with~\eqref{eq:signcube-frust-bridge}, this completes the proof of \Cref{thm:cd-exact}.
 
 % ==============================================================================
-\section{Universal All-\texorpdfstring{$n \ge 4$}{n >= 4} Symplectic Density Lift and Triangle--Line Homomorphism}\label{sec:lift}
+\section{All-\texorpdfstring{$n$}{n} Triangle--Line Identity and Universal \texorpdfstring{$n \ge 4$}{n >= 4} Density Lift}\label{sec:lift}
 % ==============================================================================
 
-We now prove \Cref{thm:general-lift}, formalized in \lean{GeneralContextualityLift.lean}.
+We now establish the all-$n$ triangle--line cocycle identity used in \Cref{sec:part3} and prove \Cref{cor:general-lift}, both formalized in \lean{GeneralContextualityLift.lean}.
 
-\subsection{The all-\texorpdfstring{$n$}{n} exact triangle--line cocycle homomorphism}
+\subsection{The all-\texorpdfstring{$n$}{n} triangle--line cocycle identity}
 
-\begin{proof}[Proof of \Cref{thm:general-lift}(i)]
-Let $b_1, b_2, b_3 \in \F_2^{2n}$ be pairwise commuting ($\omega(b_i, b_j) = 0$) and set $a_1 = b_1 + b_2$, $a_2 = b_2 + b_3$. Since $Q_0(p + q) = Q_0(p) + Q_0(q) + \omega(p,q)$ and $x^2 = x$ in $\F_2$, expanding~\eqref{eq:gamma-bit} yields in $\F_2$:
+\begin{lemma}[All-$n$ triangle--line cocycle identity]\label{lem:tri-line}
+For every $n \ge 1$ and every pairwise commuting triple $b_1, b_2, b_3 \in \F_2^{2n}$, with $a_1 = b_1 + b_2$ and $a_2 = b_2 + b_3$,
+\begin{equation}\label{eq:tri-line-hom}
+  \gamma(b_1, b_2)\,\gamma(b_2, b_3)\,\gamma(b_1, b_3) = \gamma(a_1, a_2)
+\end{equation}
+(\lean{general\_n\_triangle\_line\_bit}, \lean{general\_n\_triangle\_line\_homomorphism}).
+\end{lemma}
+
+\begin{proof}
+Conceptually, \eqref{eq:tri-line-hom} is an immediate one-line consequence of Pauli associativity and $P_{b_2}^2 = I$: since $P_{b_1} P_{b_2} = \gamma(b_1, b_2) P_{a_1}$ and $P_{b_2} P_{b_3} = \gamma(b_2, b_3) P_{a_2}$, multiplying gives
+\[
+  \gamma(b_1, b_2)\,\gamma(b_2, b_3)\, P_{a_1} P_{a_2}
+  = P_{b_1} P_{b_2}^2 P_{b_3}
+  = P_{b_1} P_{b_3}
+  = \gamma(b_1, b_3)\, P_{b_1 + b_3},
+\]
+and since $a_1 + a_2 = b_1 + b_3$ and $P_{a_1} P_{a_2} = \gamma(a_1, a_2) P_{a_1 + a_2}$, comparing coefficients yields~\eqref{eq:tri-line-hom}. In \lean{GeneralContextualityLift.lean}, we also verify~\eqref{eq:tri-line-hom} directly at the $\F_2$-bit level from~\eqref{eq:gamma-bit} using $Q_0(p + q) = Q_0(p) + Q_0(q) + \omega(p, q)$ and $x^2 = x$ in $\F_2$:
 \begin{align*}
   \gamma_{\mathrm{bit}}(a_1, a_2)
   &= \bigl(Q_0(b_1) + Q_0(b_2)\bigr)\bigl(Q_0(b_2) + Q_0(b_3)\bigr) + (b_{1,x} + b_{2,x}) \cdot (b_{2,z} + b_{3,z}) \\
   &= Q_0(b_1)Q_0(b_2) + Q_0(b_2)Q_0(b_3) + Q_0(b_1)Q_0(b_3) \\
   &\qquad + b_{1,x}\cdot b_{2,z} + b_{2,x}\cdot b_{3,z} + b_{1,x}\cdot b_{3,z}
      + \underbrace{Q_0(b_2)^2 + b_{2,x}\cdot b_{2,z}}_{=\,Q_0(b_2) + Q_0(b_2) \,=\, 0} \\
-  &= \gamma_{\mathrm{bit}}(b_1, b_2) + \gamma_{\mathrm{bit}}(b_2, b_3) + \gamma_{\mathrm{bit}}(b_1, b_3).
+  &= \gamma_{\mathrm{bit}}(b_1, b_2) + \gamma_{\mathrm{bit}}(b_2, b_3) + \gamma_{\mathrm{bit}}(b_1, b_3),
 \end{align*}
-Exponentiating by $(-1)^{(\cdot)}$ gives~\eqref{eq:tri-line-hom} identically for all $n \ge 1$ (\lean{general\_n\_triangle\_line\_bit}, \lean{general\_n\_triangle\_line\_homomorphism}).
+which exponentiates via $(-1)^{(\cdot)}$ to~\eqref{eq:tri-line-hom} for all $n \ge 1$.
 \end{proof}
 
-Notice that the proof holds with zero exceptions in any dimension $n$, directly generalizing the $n = 4$ identity $\Tr(M(s_A)^3) = 48(315 - 2 f_A)$ to the hyperplane-exterior decomposition $\Qell(2n-1,2) = \Qpar(2n-2,2) \sqcup B_n$ for arbitrary $n \ge 3$.
+Notice that the identity holds with zero exceptions in any dimension $n$, directly generalizing the $n = 4$ identity $\Tr(M(s_A)^3) = 48(315 - 2 f_A)$ to the hyperplane-exterior decomposition $\Qell(2n-1,2) = \Qpar(2n-2,2) \sqcup B_n$ for arbitrary $n \ge 3$.
 
 \subsection{Hyperbolic-pair double counting and symplectic induction (\texorpdfstring{$n \to n + 1$}{n -> n+1})}
 
-To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$, we induct on $n$ using ordered \emph{hyperbolic pairs} $(u, v) \in \F_2^{2(n+1)} \times \F_2^{2(n+1)}$ with $\omega(u, v) = 1$:
+To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$ (establishing the averaging monotonicity $\rho_{n+1} \ge \rho_n$ formalized in \Cref{cor:general-lift}), we induct on $n$ using ordered \emph{hyperbolic pairs} $(u, v) \in \F_2^{2(n+1)} \times \F_2^{2(n+1)}$ with $\omega(u, v) = 1$:
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{Exact hyperbolic-pair counts:} In $\F_2^{2(n+1)}$, each of the $2^{2n+2} - 1$ nonzero vectors $u$ has exactly $2^{2n+1}$ anticommuting partners $v$, giving $(2^{2n+2}-1)\,2^{2n+1}$ ordered hyperbolic pairs in total (\lean{card\_all\_hypPairs}).
   \item \textbf{Fiber cardinality inside $\{p, q\}^\perp$:} For any distinct nonzero commuting pair $(p, q)$ in $\Wspace(2n+1,2)$, the orthogonal complement $S := \{p, q\}^\perp$ has cardinality $2^{2n}$ and $4$-element radical $R := \{0, p, q, p+q\} \subseteq S$. By symplectic character orthogonality, every $u \in R$ has $0$ anticommuting partners in $S$, whereas every $u \in S \setminus R$ has exactly $\abs{S}/2 = 2^{2n-1}$ partners in $S$ (\lean{card\_hypPairs\_in\_perp}). Hence every ordered commuting pair $(p, q)$ lies inside $\{u, v\}^\perp$ for \emph{exactly} $(2^{2n}-4)\,2^{2n-1}$ ordered hyperbolic pairs $(u, v)$, yielding the exact double-counting identity (\lean{double\_count\_hypPairs}):
@@ -775,7 +798,7 @@ To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$, 
   \[
     17\,\frustPairs(\Wspace(2n+1,2), s) \;\ge\; 5\,(2^{2n+2}-1)(2^{2n+1}-2)
   \]
-  (\lean{frustPairs\_ge\_five\_seventeenths}). Combining with~\eqref{eq:signcube-frust-bridge} immediately yields \lean{signCubeSum\_le\_seven\_seventeenths} and completes the proof of \Cref{thm:general-lift} (\Cref{fig:rho-lift}).
+  (\lean{frustPairs\_ge\_five\_seventeenths}). Combining with~\eqref{eq:signcube-frust-bridge} immediately yields \lean{signCubeSum\_le\_seven\_seventeenths} and completes the proof of \Cref{cor:general-lift} (\Cref{fig:rho-lift}).
 \end{enumerate}
 
 \begin{figure}[tbp]
@@ -818,7 +841,7 @@ To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$, 
   \addplot[color=Teal, very thick, mark=*, mark size=2.4pt] coordinates {
     (4, 0.294118) (5, 0.294118) (6, 0.294118) (7, 0.294118)
   };
-  \addlegendentry{Lower bound $\rho_n \ge 5/17$ (\Cref{thm:general-lift})}
+  \addlegendentry{Lower bound $\rho_n \ge 5/17$ (\Cref{cor:general-lift})}
 
   % Prior doily lower bound 1/5 for n >= 2
   \addplot[color=Crimson, thick, dashed, mark=square*, mark size=2.1pt] coordinates {
@@ -835,7 +858,7 @@ To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$, 
   \draw[->, >=Stealth, Teal, semithick] (axis cs:3.72, 0.360) -- (axis cs:3.98, 0.301);
 \end{axis}
 \end{tikzpicture}
-\caption{Contextuality frustration density $\rho_n = \CD(\Wspace(2n-1,2)) / L_n$ across $n = 2,\dots,7$ qubits. \Cref{thm:cd-exact,thm:general-lift} establish exact equality $\rho_4 = 5/17$ at $n = 4$ and lift the unconditional lower bound from $1/5 = 20\%$ (dashed red) to $5/17 \approx 29.41\%$ (solid teal) for all $n \ge 4$, compared with the heuristic upper bounds of Muller et~al.~\cite{muller2025heuristic} ($31479/86955$, $553140/1396395$, $9406024/22362795$ for $n = 5, 6, 7$).}\label{fig:rho-lift}
+\caption{Contextuality frustration density $\rho_n = \CD(\Wspace(2n-1,2)) / L_n$ across $n = 2,\dots,7$ qubits. \Cref{thm:cd-exact} and \Cref{cor:general-lift} establish exact equality $\rho_4 = 5/17$ at $n = 4$ and lift the unconditional lower bound from $1/5 = 20\%$ (dashed red) to $5/17 \approx 29.41\%$ (solid teal) for all $n \ge 4$, compared with the heuristic upper bounds of Muller et~al.~\cite{muller2025heuristic} ($31479/86955$, $553140/1396395$, $9406024/22362795$ for $n = 5, 6, 7$).}\label{fig:rho-lift}
 \end{figure}
 
 % ==============================================================================
@@ -850,7 +873,7 @@ For any $4$-dimensional Lagrangian (maximal totally isotropic) subspace $L \le \
 \begin{itemize}[leftmargin=1.8em]
   \item $\Tr(S_{\mathrm{out}} M_x^2) = 0$ identically (as $L$ is a subgroup, every product $P_p P_{p'}$ with $p, p' \in L$ lies in $L$, orthogonal to $S_{\mathrm{out}}$);
   \item $\sum_{x \in \F_2^8} \Tr(S_{\mathrm{out}}^2 M_x) = 0$ by character orthogonality $\sum_x (-1)^{\omega(x, p)} = 0$ ($p \neq 0$);
-  \item $\Tr(M_x^3) = 16 \cdot 15 \cdot 14 = 3{,}360$ (all $35$ internal lines of $L$ are unfrustrated!).
+  \item $\Tr(M_x^3) = 16 \cdot 15 \cdot 14 = 3{,}360$ (all $35$ internal lines of $L$ are unfrustrated).
 \end{itemize}
 Therefore $\Tr(S_{\mathrm{out}}^3) \le 211{,}680 - 3{,}360 = 208{,}320$, alongside $\Tr(S_{\mathrm{out}}) = 0$ and $\Tr(S_{\mathrm{out}}^2) = 16 \cdot 240 = 3{,}840$. Feeding $(T_2, T_3) = (3840, 208320)$ into our unified $16 \times 16$ Hermitian trace-cubic bound (\lean{hermitian\_max\_eig\_le\_of\_trace\_bounds}) proves that for \emph{every} Lagrangian subspace $L \le \F_2^8$ (\lean{pauli\_Lout\_le\_of\_contextuality\_1575}),
 \begin{equation}\label{eq:Lout}
@@ -902,42 +925,39 @@ Crucially, $w(x)$ vanishes to third order at the MUB magnitude $x = 1/4$ ($w(0) 
 \end{axis}
 
 \begin{axis}[
-  at={(leftax.outer east)}, anchor=outer west, xshift=0.35cm,
+  at={(leftax.outer east)}, anchor=outer west, xshift=0.40cm,
   width=0.43\textwidth,
   height=0.33\textwidth,
   xbar,
-  bar width=10pt,
-  xlabel={Excluded Lagrangian radius $\delta_{\max}$ (log scale)},
-  xmode=log,
-  xmin=2e-4, xmax=0.32,
-  ytick={1, 2, 3, 4, 5},
+  bar width=14pt,
+  xlabel={Excluded Lagrangian weight $\delta_k$ (linear scale)},
+  xmin=0, xmax=0.108,
+  ymin=0.4, ymax=3.6,
+  xtick={0, 0.02, 0.04, 0.06, 0.08, 0.10},
+  xticklabels={0, 0.02, 0.04, 0.06, 0.08, 0.10},
+  scaled x ticks=false,
+  ytick={1, 2, 3},
   yticklabels={
-    {Pert.\ $L_2$},
-    {Pert.\ $L_4$},
-    {SOS $k\!=\!2$},
-    {SOS $k\!=\!1$},
-    {SOS $k\!=\!0$}
+    {$k\!=\!2$ ($13$ pts)},
+    {$k\!=\!1$ ($14$ pts)},
+    {$k\!=\!0$ ($15$ pts)}
   },
   grid=major,
   grid style={gray!22},
   nodes near coords,
-  nodes near coords style={font=\tiny, anchor=west},
+  nodes near coords style={font=\scriptsize, anchor=west},
   point meta=explicit symbolic,
   tick label style={font=\scriptsize},
   label style={font=\scriptsize\bfseries}
 ]
-  \addplot[fill=Crimson!55, draw=Crimson!85!black] coordinates {
-    (0.000415, 1) [0.000415]
-    (0.001173, 2) [0.001173]
-  };
   \addplot[fill=Teal!65, draw=Teal!90!black] coordinates {
-    (0.0190, 3) [0.0190]
-    (0.0470, 4) [0.0470]
-    (0.0848, 5) [0.0848]
+    (0.0190, 1) [0.0190]
+    (0.0470, 2) [0.0470]
+    (0.0848, 3) [0.0848]
   };
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{Left:} Zero-calculus quartic polynomials $w(x)$ and $100\,h(x)$ on $[0, 0.30]$; both vanish at the MUB magnitude $x = 1/4$, forcing at least $13$ Pauli expectations near $0$ whenever $F_4 \le 31/16$. \textbf{Right:} Comparison of excluded Lagrangian weight radii $S_2(T) \le \delta_{\max}$: our algebraic character-averaging + self-dual Pythagoras bounds (\leantab{smax\_k0/k1/k2\_contra}: $0.0848$, $0.0470$, $0.0190$) exceed near-phase-state Lipschitz perturbation radii ($0.000415$ in $L_2$, $0.001173$ in $L_4$) by $18\times\text{--}72\times$.}\label{fig:hx-wx}
+\caption{\textbf{Left:} Zero-calculus quartic polynomials $w(x)$ and $100\,h(x)$ on $[0, 0.30]$; both vanish at the MUB magnitude $x = 1/4$, forcing at least $13$ Pauli expectations strictly below $1/4$ (with bounded quadratic sum $S_{2,13}$) whenever $F_4 \le 31/16$. \textbf{Right:} Formalized algebraic Lagrangian exclusion radii $S_2(T_{15-k}) \le \delta_k$ from~\eqref{eq:smax-k} (\leantab{smax\_k0/k1/k2\_contra}: $0.0848$, $0.0470$, $0.0190$ for $k = 0, 1, 2$ unconstrained expectations inside $L \setminus \{0\}$).}\label{fig:hx-wx}
 \end{figure}
 
 Now fix any Lagrangian $L \le \F_2^8$, write $S_2 := \sum_{p \in L\setminus\{0\}} c_p^2$, $S_4 := \sum_{p \in L\setminus\{0\}} c_p^4$, and define the coset weights $s(x) := \sum_{q \in L} c_{x+q}^2 = 1 + \sum_{p \in L\setminus\{0\}} (-1)^{\omega(x,p)} c_p^2$ (by symplectic self-duality~\eqref{eq:symp-self-dual}). Expanding $\sum_{x \notin L} (s(x) - 16 c_x^2)^2$ yields the exact \emph{self-dual Pythagoras identity} (\lean{lagrangian\_coset\_identities}):
@@ -946,7 +966,12 @@ Now fix any Lagrangian $L \le \F_2^8$, write $S_2 := \sum_{p \in L\setminus\{0\}
   = \left(2 S_4 - \frac{S_2}{8} - \frac{S_2^2}{16}\right)
     + \frac{1}{256}\sum_{x \notin L} \bigl(s(x) - 16 c_x^2\bigr)^2.
 \end{equation}
-Testing the non-negative sum in~\eqref{eq:pythagoras} against an explicit dual vector supported on $\{u\} \cup (u + L)$ for any exterior point $u \notin L$ yields the single-point Pythagoras bound (\lean{val\_D\_le\_excess}):
+Write $h(x) := s(x) - 16 c_x^2$ for $x \notin L$ (and $0$ for $x \in L$). For any exterior point $u \notin L$, $h$ sums to $0$ on every coset $a + L$ and obeys the cross-coset self-duality identity $\sum_{x \notin L} (-1)^{\omega(u,x)} h(x) = 16\, h(u)$ (from~\eqref{eq:symp-self-dual} and $\sum_{q \in L} (-1)^{\omega(u, x+q)} = 0$). Testing $h$ against the explicit dual vector supported on $\F_2^8 \setminus L$,
+\[
+  v(x) := \frac{1}{2}\mathbf{1}_{x = u} - \frac{1}{32}\mathbf{1}_{x \in u + L} + \frac{1}{32}(-1)^{\omega(u, x)}
+  \qquad (x \notin L),
+\]
+gives $\sum_{x \notin L} h(x)v(x) = h(u)$ and $\sum_{x \notin L} v(x)^2 = 1/2$, so Cauchy--Schwarz forces $\sum_{x \notin L} h(x)^2 \ge 2 h(u)^2$. Combining this with $s(u) \ge 1 - S_2$ yields the single-point Pythagoras bound (\lean{val\_D\_le\_excess}):
 \begin{equation}\label{eq:val-D}
   F_4(\ket{\psi}) - \frac{31}{16}
   \;\ge\; \left(2 S_4 - \frac{S_2}{8} - \frac{S_2^2}{16}\right)
@@ -960,7 +985,7 @@ Coupling~\eqref{eq:Lout} ($L_{\mathrm{out}}(L) \le 59.4918$) with~\eqref{eq:pyth
     k = 2:\quad & S_2(T_{13}) \le 0.0190 \implies \bot \qquad (\lean{smax\_k2\_contra}).
   \end{aligned}
 \end{equation}
-As illustrated in \Cref{fig:hx-wx} (right), the $k = 0$ algebraic radius $0.0848$ is $72\times$ wider than the rigorous $L_4$-perturbation radius around phase states ($0.001173$, despite the phase-state minimum sitting at $F_4 = 45/16 = 2.8125$), which is what makes global closure over $\CP^{15}$ tractable.
+As summarized in \Cref{fig:hx-wx} (right), these algebraic exclusion radii are wide enough to overlap directly with the $2$D Bessel and symplectic Tur\'an anticommutation bounds below, making global closure over $\CP^{15}$ tractable within a $174$-leaf adaptive partition.
 
 \subsection{Pillar 3: Exact integer 2D Bessel self-duality inequality}\label{sec:pillar3}
 
@@ -977,7 +1002,7 @@ where $S_1 := \sum_{p \neq 0} w(p)$, $S_{2w} := \sum_{p \neq 0} w(p)^2$, $M := \
 
 \subsection{Pillar 4: Unified symplectic Tur\'an theory on \texorpdfstring{$\F_2^8$}{F2\^{}8}}\label{sec:pillar4}
 
-To convert small anticommutation counts into high-overlap Lagrangian subspaces, \lean{FourQubit\allowbreak Spectral\allowbreak AndTuran.lean} proves a unified symplectic Tur\'an theorem on $\F_2^8$ (\lean{symp\_turan\_unified}). For $Z \subseteq \F_2^8 \setminus \{0\}$, let $A(Z) := \abs{\{(p, q) \in Z \times Z : \omega(p, q) = 1\}}$ denote the number of ordered anticommuting pairs.
+To convert small anticommutation counts into high-overlap Lagrangian subspaces, \lean{FourQubit\allowbreak Spectral\allowbreak AndTuran.lean} proves a unified symplectic Tur\'an theorem on $\F_2^8$ (\lean{symp\_turan\_unified}). For any subset $Z \subseteq \F_2^8$, let $A(Z) := \abs{\{(p, q) \in Z \times Z : \omega(p, q) = 1\}}$ denote the number of ordered anticommuting pairs.
 
 \begin{proposition}[Unified symplectic Tur\'an thresholds on $\F_2^8$, \leantab{symp\_turan\_unified}]\label{prop:turan}
 For every subset $Z \subseteq \F_2^8$ (with Lagrangian subspaces $L \le \F_2^8$ having $\abs{L} = 16$, including $0$):
@@ -991,7 +1016,7 @@ For every subset $Z \subseteq \F_2^8$ (with Lagrangian subspaces $L \le \F_2^8$ 
 \end{proposition}
 
 \begin{proof}[Proof structure]
-Write $s := \max_L \abs{Z \cap L}$. When $s \ge 10$, every point $u \in Z \setminus L$ anticommutes with at least $8$ of the $15$ nonzero points of $L$, hence with at least $s - 7$ (in fact $s - 8$ in the $0 \in L$ convention) points of $Z \cap L$, immediately giving $A(Z) \ge 2(\abs{Z} - s)(s - 8)$, which already exceeds the stated threshold unless $s \ge \abs{Z} - 1$. When $s \le 9$, we prove $A(Z) \ge 4\abs{Z} - 40$ by a four-level backward induction on the dimension $r \in \{3, 2, 1, 0\}$ of the isotropic radical of $Z$, projecting out hyperbolic pairs at each step.
+Write $s := \max_L \abs{Z \cap L}$. When $s \ge 10$, every point $u \in Z \setminus L$ commutes with exactly $8$ elements of $L$ (the index-$2$ subgroup $L \cap u^\perp$), hence with at most $8$ elements of $Z \cap L$; thus $u$ anticommutes with at least $s - 8$ elements of $Z \cap L$, immediately giving $A(Z) \ge 2(\abs{Z} - s)(s - 8)$, which already exceeds the stated threshold unless $s \ge \abs{Z} - 1$. When $s \le 9$, we prove $A(Z) \ge 4\abs{Z} - 40$ by a four-level backward induction on the dimension $r \in \{3, 2, 1, 0\}$ of the isotropic radical of $Z$, projecting out hyperbolic pairs at each step.
 \end{proof}
 
 In the delicate boundary regime where $\abs{Z_{14} \cap L} = 13$ with a unique exterior point $u \in Z_{14} \setminus L$ (here $Z_m := \{\mathrm{idx}(0), \dots, \mathrm{idx}(m-1)\}$), the next four order statistics $p_{14}, p_{15}, p_{16}, p_{17}$ partition into $2^4 - 1 = 15$ possible membership bitmasks in $L$ (bitmask $1111_2$ is impossible because $13 + 4 > 15$). For any non-negative weights $w_{\mathrm{in}}, w_{\mathrm{out}}$ on these four points, the weighted anticommutation count obeys the exact lower bound $W_{\mathrm{anti}}(w) \ge 2(1 + W_{\mathrm{out}})(5 + W_{\mathrm{in}})$ (\lean{weighted\_mask\_anticomm\_lb}), feeding directly into~\eqref{eq:bessel2d}.
@@ -1001,7 +1026,7 @@ In the delicate boundary regime where $\abs{Z_{14} \cap L} = 13$ with a unique e
 Sort the $255$ nonzero Pauli magnitudes $x_0 \le x_1 \le \dots \le x_{254}$ and consider the four intermediate order statistics $(x_{13}, x_{14}, x_{15}, x_{16}) \in [0, 1/4]^4$ (clamping $x_{16}$ whenever $x_{16} > 1/4$ via the sound boundary flag $B_j = 32$ in units of $1/128$). Using exact unnormalized integer fractions \lean{Frac} (zero \lean{gcd} overhead), \lean{FourQubitContextualityMUB.lean} partitions $[0, 1/4]^4$ into a binary adaptive tree \lean{mainTree} with $173$ internal splits and $174$ leaves (\Cref{tab:turan-tree}):
 \begin{itemize}[leftmargin=1.8em]
   \item $55$ leaves close directly by applying \Cref{prop:turan} and \eqref{eq:bessel2d} to $Z_m$ ($m \in \{15, 16, 17, 18\}$), either violating the anticommutation threshold or triggering~\eqref{eq:smax-k} ($k \in \{0, 1, 2\}$).
-  \item The remaining $119$ \lean{.masks} leaves isolate $\abs{Z_{14} \cap L} = 13$ and refute all $15$ membership masks of $(p_{14}, p_{15}, p_{16}, p_{17})$ ($119 \times 15 = 1{,}785$ mask cases in total): $302$ masks are killed by weighted 2D Bessel~\eqref{eq:bessel2d}, and $1{,}483$ masks are killed by exact piecewise-quadratic segmentation combining~\eqref{eq:val-D} with the sound McCormick bilinear upper envelope~\cite{mccormick1976computability}
+  \item The remaining $119$ \lean{.masks} leaves isolate $\abs{Z_{14} \cap L} = 13$ and refute all $15$ membership masks of $(p_{14}, p_{15}, p_{16}, p_{17})$ ($119 \times 15 = 1{,}785$ mask cases in total): $302$ masks are eliminated by weighted 2D Bessel~\eqref{eq:bessel2d}, and $1{,}483$ masks are eliminated by exact piecewise-quadratic segmentation combining~\eqref{eq:val-D} with the sound McCormick bilinear upper envelope~\cite{mccormick1976computability}
   \[
     2 z t \;\le\; 2 u z + 2 z_{\mathrm{hi}} t - 2 z_{\mathrm{hi}} u
     \qquad \forall (z, t) \in [z_{\mathrm{lo}}, z_{\mathrm{hi}}] \times [u, v].
@@ -1054,13 +1079,13 @@ A practical obstacle in large certificate formalizations is kernel memory consum
   \item \textbf{Algebraic spike counting:} Replacing $65{,}025$ bitwise \lean{rfl} evaluations in \lean{FourQubit\allowbreak CDExact.lean} with exact $\F_2^4$ fiber counting reduced peak RSS from $>8\,\mathrm{GiB}$ down to $3.89\,\mathrm{GiB}$ and build time to $10.1\,\mathrm{s}$.
 \end{enumerate}
 
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering
 \caption{Complete module architecture ($41$ files, $38{,}151$ lines) and exact mapping of all $28$ audited declarations in \leantab{Audit.lean} (zero \leantab{sorry}, zero \leantab{native\_decide}, standard axioms only).}\label{tab:lean-map}
 \smallskip
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.0cm} r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{7.1cm} @{}}
 \toprule
 Module group (files) & Lines & Paper result & Audited declarations in \leantab{Audit.lean} ($28/28$) \\
@@ -1075,7 +1100,7 @@ Module group (files) & Lines & Paper result & Audited declarations in \leantab{A
   \leantab{signCubeSum\_four\_le\_6615}, \leantab{pauliMoment4\_four\_ge\_193\_100}, \leantab{pauliMoment4\_four\_gt\_mub} ($3$) \\
 \leantab{FourQubitCDExact} ($1$) & 814 & \Cref{thm:cd-exact} (\S\ref{sec:part4-exact}) &
   \leantab{frustPairs\_Qminus72\_ge\_315}, \leantab{frustPairs\_W72\_ge\_1575}, \leantab{frustPairs\_Qminus72\_spikeSign4}, \leantab{cd\_Qminus72\_eq\_315}, \leantab{cd\_W72\_eq\_1575}, \leantab{signCubeSum\_four\_max\_eq\_6615} ($6$) \\
-\leantab{GeneralContextuality\allowbreak Lift} ($1$) & 877 & \Cref{thm:general-lift} (\S\ref{sec:lift}) &
+\leantab{GeneralContextuality\allowbreak Lift} ($1$) & 877 & \Cref{lem:tri-line}, \Cref{cor:general-lift} (\S\ref{sec:lift}) &
   \leantab{GeneralContextualityLift.\allowbreak general\_n\_triangle\_line\_bit}, \leantab{GeneralContextualityLift.\allowbreak general\_n\_triangle\_line\_homomorphism}, \leantab{frustPairs\_ge\_five\_seventeenths}, \leantab{signCubeSum\_le\_seven\_seventeenths} ($4$) \\
 \leantab{TwoQubitExactCert*}, \leantab{TwoQubitExactMin} ($6$) & 3{,}559 & \Cref{app:calibration} (Calibration) &
   \leantab{TwoQubitExactCert.\allowbreak symIdxTables\_valid}, \leantab{TwoQubitExactCert.\allowbreak allBlocks\_valid}, \leantab{TwoQubitExactCert.\allowbreak cert\_matches\_target}, \leantab{pauliMoment4\_two\_ge\_seven\_fourths}, \leantab{pauliMoment4\_two\_min\_eq\_seven\_fourths} ($5$) \\
@@ -1088,18 +1113,18 @@ Module group (files) & Lines & Paper result & Audited declarations in \leantab{A
 \section{Discussion and Open Problems}\label{sec:open}
 % ==============================================================================
 
-Our theorems close two longstanding questions at $n = 4$---establishing unconditionally that $F_4(\ket{\psi}) > 31/16$ across all of $\CP^{15}$ and certifying $\CD(\Qell(7,2)) = 315$, $\CD(\Wspace(7,2)) = 1575$ inside Lean~4's pure kernel---while lifting the general-$n$ contextuality density bound to $\rho_n \ge 5/17$. Three natural open problems mark the frontier ahead:
+Our results resolve the unconditional four-qubit MUB separation problem across $\CP^{15}$ and provide the first end-to-end pure-kernel Lean~4 formalization of $\CD(\Qell(7,2)) = 315$ and $\CD(\Wspace(7,2)) = 1575$ (matching the independent computer-assisted proof of Jonah~\cite{jonah2026answers}), while lifting the general-$n$ contextuality density bound to $\rho_n \ge 5/17$. Three natural open problems mark the frontier ahead:
 
 \begin{openproblem}[Closing the four-qubit gap $(31/16,\, 2.150520{]}$]\label{op:f4-exact}
-Prove (or refute) that the $\GL(4,\F_2)$-invariant cubic spike state $\ket{\psi_4(s^*)}$ of Paper~2~\cite{ye2026multiqubitmub} is the global minimizer of $F_4(\ket{\psi})$ over $\CP^{15}$, i.e., $\min_{\ket{\psi}\in\CP^{15}} F_4(\ket{\psi}) \approx 2.1505201547$, or even establish the intermediate benchmark $F_4(\ket{\psi}) \ge 2$. As noted in \Cref{sec:bridge}, pure $\ell_1$-H\"older bounds saturate at $1.931534$ and $6$-copy Clifford-PPT SDPs stall at $32/17$, whereas degree-$8$ (GNW $t=8$) commutant projections contain genuinely sign-sensitive codes ($C_5$ and the extended Hamming code $H_8$) that couple directly to Pauli sign frustration.
+Prove (or refute) that the $\GL(4,\F_2)$-invariant cubic spike state $\ket{\psi_4(s^*)}$ of Paper~2~\cite{ye2026multiqubitmub} is the global minimizer of $F_4(\ket{\psi})$ over $\CP^{15}$, i.e., $\min_{\ket{\psi}\in\CP^{15}} F_4(\ket{\psi}) \approx 2.1505201547$, or even establish the intermediate benchmark $F_4(\ket{\psi}) \ge 2$. As shown in \Cref{sec:bridge}, pure $\ell_1$-H\"older bounds saturate at $1.931534$; closing the remaining interval $(31/16,\, 2.150520]$ will likely require higher-copy or symmetry-adapted SOS/SDP hierarchies such as the degree-$8$ Hermitian moment-matrix level calibrated at $n = 2$ in \Cref{app:calibration}.
 \end{openproblem}
 
 \begin{openproblem}[Five-qubit MUB separation ($F_5 > 63/32$) and $\CD(\Qell(9,2))$]\label{op:n5-mub}
-While \Cref{thm:general-lift} proves $\rho_n \ge 5/17 \approx 0.2941$ for all $n \ge 4$, a fixed constant $\rho = 5/17$ does not suffice to beat the five-qubit MUB threshold $63/32 = 1.96875$ via the global trace-cubic bound: at $n = 5$ ($d = 32$), the single-line H\"older + Kramers $16 \times 16$ bound on $\Qell(9,2)$ ($495$ points, $19{,}635$ lines) breaks past $63/32$ once $\rho_5(\Qell(9,2)) \gtrsim 0.341$ (by contrast, simulated annealing finds upper bounds $\le 7087/19635 \approx 0.3609$, strictly below the spike value $7455/19635 \approx 0.3797$). Establishing an unconditional lower bound $\CD(\Qell(9,2)) \ge 6700$ would immediately prove $F_5(\ket{\psi}) > 63/32$ (and potentially $F_5 > 2$) across all of $\CP^{31}$.
+While \Cref{cor:general-lift} proves $\rho_n \ge 5/17 \approx 0.2941$ for all $n \ge 4$, a fixed constant $\rho = 5/17$ does not suffice to beat the five-qubit MUB threshold $63/32 = 1.96875$ via the global trace-cubic bound. At $n = 5$ ($d = 32$), each of the $496$ elliptic quadrics $\Qell(9,2)$ has $495$ points and $19{,}635$ lines (covering each of the $1{,}023$ points of $\Wspace(9,2)$ exactly $240$ times), with Kramers pairing yielding $16$ doubly degenerate eigenvalues for $S_- = \sum_{p \in \Qell(9,2)} \sigma_p P_p$ obeying $\sum_{i=1}^{16} e_i = 0$, $\sum_{i=1}^{16} e_i^2 = 7{,}920$, and $\sum_{i=1}^{16} e_i^3 = 96(19{,}635 - 2f)$. Since $\sum_{p \in \Qell} c_p^2 = 15$ (from $\Tr(\rho_c^2) = 1/2$), averaging H\"older's inequality over all $496$ quadrics gives $F_5(\ket{\psi}) \ge 1 + \frac{496}{240}\cdot\frac{15^3}{L_-^2} = 1 + 6975 / L_-^2$. Feeding $(T_2, T_3) = (7920, 96(19635 - 2f))$ into the same $16$-eigenvalue trace-cubic ceiling (\lean{hermitian\_max\_eig\_le\_of\_trace\_bounds}) shows that any unconditional lower bound $\CD(\Qell(9,2)) \ge 6{,}700$ ($\rho_5(\Qell(9,2)) \ge 6700/19635 \approx 0.3412$) yields $L_- \le 84.7732$ and immediately proves $F_5(\ket{\psi}) \ge 1.9706 > 63/32$ across all of $\CP^{31}$.
 \end{openproblem}
 
 \begin{openproblem}[Asymptotic scaling of $\rho_n$ and $\liminf_{n \to \infty} F_n^*$]\label{op:asymptotic}
-Determine the exact asymptotic behavior of $1 - 2\rho_n$ as $n \to \infty$ and whether $\liminf_{n \to \infty} \min_{\ket{\psi} \in \CP^{2^n - 1}} F_n(\ket{\psi}) > 2$ strictly (equivalently, whether maximal multi-qubit order-$2$ SRE stays bounded strictly below $(n-1)\ln 2$ by a dimension-independent constant gap). In a companion study in preparation, we analyze the exact $\Theta(2^{-n/2})$ asymptotic contextuality scaling, higher-degree Clifford-PPT barriers, and Pauli-slicing obstructions governing this large-$n$ regime.
+Determine the exact asymptotic behavior of $1 - 2\rho_n$ as $n \to \infty$ and whether $\liminf_{n \to \infty} \min_{\ket{\psi} \in \CP^{2^n - 1}} F_n(\ket{\psi}) > 2$ strictly (equivalently, whether maximal multi-qubit order-$2$ SRE stays bounded strictly below $(n-1)\ln 2$ by a dimension-independent constant gap).
 \end{openproblem}
 
 % ==============================================================================
@@ -1130,7 +1155,7 @@ Inside Lean~4 (\lean{TwoQubit\allowbreak ExactCertData.lean}, \lean{TwoQubit\all
   \item \lean{TwoQubitExactCert.\allowbreak allBlocks\_valid} certifies symmetry and strict diagonal dominance of $S_o^2 A_o - W_o W_o^T$ for all $6$ blocks by \lean{rfl}, proving $y^\dagger A_o y \ge 0$ for all $y \in \C^{r_o}$ without floating-point arithmetic.
   \item \lean{TwoQubitExactCert.\allowbreak cert\_matches\_target} verifies by structural \lean{RowTrie} merging that all $165^2 = 27{,}225$ bidegree-$(8,8)$ coefficients on both sides of~\eqref{eq:n2-sos} match identically over $\Z$.
 \end{itemize}
-This confirms that while degree-$6$ (GNW $t = 6$) Clifford SOS saturates strictly below $7/4$ (at $12/7 \approx 1.7143$), lifting directly to degree-$8$ Hermitian moment matrices ($M_4 \succeq 0$) closes the exact two-qubit magic gap without relying on low-dimensional Lie isomorphisms---providing a clean methodological benchmark for future higher-copy attacks on \Cref{op:f4-exact}.
+This confirms that lifting directly to degree-$8$ Hermitian moment matrices ($M_4 \succeq 0$, corresponding to the Gross--Nezami--Walter $t = 8$ commutant~\cite{gross2021schur}) closes the exact two-qubit magic gap $F_2^* = 7/4$ without relying on low-dimensional Lie isomorphisms---providing a clean methodological benchmark for future higher-copy attacks on \Cref{op:f4-exact}.
 
 \begin{table}[htbp]
 \centering
@@ -1192,9 +1217,9 @@ $5$ & $32$ & $24$ & $1$ & $1$ & $\le 4$ \\
 \section*{Author and AI Transparency Statement}
 % ==============================================================================
 
-In accordance with full scholarly transparency, Zhaoting Ye is the author and repository maintainer responsible for problem formulation, mathematical direction, verification standards, and manuscript oversight. Substantial technical assistance---including proof exploration, certificate generation, Lean~4 formalization, companion scripts, and manuscript drafting---was carried out using AI systems (\emph{Gemini 4 Neon} and \emph{Claude Opus 5.5} in \emph{Google Antigravity}). Crucially, the mathematical validity of all $28$ headline theorems reported in this paper does not rest on trusting any AI output or informal human check: every theorem in \Cref{thm:f4-gt-mub,thm:cd-exact,thm:general-lift,thm:welch-kramers-bridge} and \Cref{prop:n2-calibration} is independently verified end-to-end by Lean~4's pure type-checking kernel (\lean{Audit.lean}: zero \lean{sorry}, zero \lean{native\_decide}, standard foundational axioms only), supplemented by standalone reproducible verification scripts in \lean{scripts/}.
+In accordance with full scholarly transparency, Zhaoting Ye is the author and repository maintainer responsible for problem formulation, mathematical direction, verification standards, and manuscript oversight. Substantial technical assistance---including proof exploration, certificate generation, Lean~4 formalization, companion scripts, and manuscript drafting---was carried out using AI systems (\emph{Gemini 4 Neon} and \emph{Claude Opus 5.5} in \emph{Google Antigravity}). Crucially, the mathematical validity of all $28$ headline theorems reported in this paper does not rest on trusting any AI output or informal human check: every result in \Cref{thm:f4-gt-mub,thm:cd-exact,thm:welch-kramers-bridge}, \Cref{cor:general-lift}, \Cref{lem:tri-line}, and \Cref{prop:n2-calibration} is independently verified end-to-end by Lean~4's pure type-checking kernel (\lean{Audit.lean}: zero \lean{sorry}, zero \lean{native\_decide}, standard foundational axioms only), supplemented by standalone reproducible verification scripts in \lean{scripts/}.
 
-{\sloppy\raggedright
+{\small\sloppy\raggedright
 \bibliographystyle{plainurl}
 \bibliography{references}
 }

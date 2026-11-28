@@ -95,12 +95,57 @@ def check_math_identities() -> None:
         assert num % lhs_fac == 0
         assert num // lhs_fac == (2**(2*n + 2) - 1) * (2**(2*n + 1) - 2)
 
-    # Universal Welch gap at n=4
+    # Universal Welch gap at n=4 & Kramers comparison
     d = 16
     welch4 = Fraction(2 * d, d + 1)
     assert welch4 == Fraction(32, 17)
     univ_gap4 = Fraction(16 * (d - 1), d**4 * (d + 1)**3)
     assert univ_gap4 > 0
+    kramers_gap4 = Fraction(33, 10000)
+    assert kramers_gap4 / univ_gap4 > 4400
+
+    # Standard tensor-product Pauli sign translation: P_{(a,b)} = (-1)^{w(w+1)/2} P^{std}_{(a,b)}
+    def pop4(x: int) -> int:
+        return bin(x).count("1")
+    def dot4(a: int, b: int) -> int:
+        return pop4(a & b) & 1
+    def symp4(p: int, q: int) -> int:
+        return dot4(p >> 4, q & 15) ^ dot4(p & 15, q >> 4)
+    def Q0_4(p: int) -> int:
+        return dot4(p >> 4, p & 15)
+    def eps_std(p: int) -> int:
+        w = pop4((p >> 4) & (p & 15))
+        return -1 if ((w * (w + 1) // 2) & 1) else 1
+    def gamma_paper(p: int, q: int) -> int:
+        return -1 if ((Q0_4(p) & Q0_4(q)) ^ dot4(p >> 4, q & 15)) else 1
+    def spike_paper(p: int) -> int:
+        return 0 if p == 0 else (1 if ((p >> 4) == 0 or (p & 15) == 0) else -1)
+    frust_std_w72 = 0
+    for p in range(1, 256):
+        ep = eps_std(p)
+        sp_std = ep * spike_paper(p)
+        for q in range(1, 256):
+            if p != q and symp4(p, q) == 0:
+                g_std = ep * eps_std(q) * eps_std(p ^ q) * gamma_paper(p, q)
+                if g_std * sp_std * (eps_std(q) * spike_paper(q)) * (eps_std(p ^ q) * spike_paper(p ^ q)) == -1:
+                    frust_std_w72 += 1
+    assert frust_std_w72 == 9450 == 1575 * 6
+
+    # Open Problem 2: n=5 Kramers 16-eigenvalue trace-cubic threshold on Q^-(9,2)
+    T2_n5 = 7920.0
+    T3_n5 = 96.0 * (19635 - 2 * 6700)
+    lo, hi = 1.0, math.sqrt(15.0 / 16.0 * T2_n5) - 1e-12
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        R2 = T2_n5 - (16.0 / 15.0) * mid * mid
+        val = (224.0 / 225.0) * mid**3 - (mid / 5.0) * R2 - (13.0 / math.sqrt(210.0)) * (R2**1.5)
+        if val < T3_n5:
+            lo = mid
+        else:
+            hi = mid
+    assert abs(hi - 84.773163) < 1e-4
+    F5_n5 = 1.0 + 6975.0 / (hi**2)
+    assert F5_n5 > 63.0 / 32.0 and abs(F5_n5 - 1.970571) < 1e-4
 
     # Contextuality bridge at n=4, Smax=6615, y0=3.55
     s17 = math.sqrt(17.0)

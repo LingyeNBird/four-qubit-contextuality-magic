@@ -40,7 +40,14 @@ static inline int dot4(int a, int b) {
     return pop4(a & b) & 1;
 }
 
-/* Pack p = (a, b) in F_2^4 x F_2^4 as (a << 4) | b in [0, 255]. */
+/* Pack p = (a, b) in F_2^4 x F_2^4 as (a << 4) | b in [0, 255].
+ * Operator convention (matching FourQubitMagic/PauliGroup.lean):
+ *   P_{(a,b)} = i^{a.b mod 2} Z^b X^a  (so P_{(1,1)} = i Z X = -Y).
+ * Relative to the standard tensor-product basis P^{std}_{(a,b)} (Y = i X Z),
+ *   P_{(a,b)} = (-1)^{w(w+1)/2} P^{std}_{(a,b)},  w = popcount(a & b),
+ * so spike_sign4 translates to (-1)^{w(w+1)/2} * spike_sign4(p) with identical
+ * frustration counts (1575 on W(7,2) and 315 on every Q^-(7,2)).
+ */
 static inline int pa(int p) { return (p >> 4) & 0xF; }
 static inline int pb(int p) { return p & 0xF; }
 
