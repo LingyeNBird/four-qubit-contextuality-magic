@@ -1,0 +1,13 @@
+import FourQubitMagic.FourQubitW52Orbit0
+
+namespace FourQubitMagic
+
+namespace FourQubitCD
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 16000000 in
+lemma checkOrb0K5Cover_ok : checkOrb0K5Cover = true := by rfl
+
+end FourQubitCD
+
+end FourQubitMagic
