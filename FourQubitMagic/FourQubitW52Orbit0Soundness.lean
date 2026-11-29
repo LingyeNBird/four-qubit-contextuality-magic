@@ -1,7 +1,10 @@
+module
+
+public import FourQubitMagic.FourQubitW52DPLLSoundness
 import FourQubitMagic.FourQubitW52Orbit0
 import FourQubitMagic.FourQubitW52Orbit0Hits
 import FourQubitMagic.FourQubitW52Orbit0K5
-import FourQubitMagic.FourQubitW52DPLLSoundness
+import Mathlib.Tactic
 
 set_option linter.constructorNameAsVariable false
 
@@ -1044,7 +1047,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Master Part 2c Theorem (`orbit0_hits_sp42`)**:
     Every sign assignment on Orbit 0 (`f₂₇ = 9`) with `f_A ≤ 92` hits one of the 42 certified
     `Sp(6,2)` orbits `sp42Certs`. -/
-theorem orbit0_hits_sp42 {s3 : PauliIdx 3 → ℤ} (hs3 : IsSignAssign s3)
+public theorem orbit0_hits_sp42 {s3 : PauliIdx 3 → ℤ} (hs3 : IsSignAssign s3)
     (hA27 : ∀ a : Fin 27, s3 (dec3 (A27_pt a)) = rep27_val ⟨0, by decide⟩ a.val)
     (hfA : frustPairs (nzPts 3) s3 ≤ 92 * 6) :
     ∃ (spId : Fin 42) (us : List (PauliIdx 3)),

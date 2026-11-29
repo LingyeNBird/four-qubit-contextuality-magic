@@ -14,9 +14,9 @@ Checks two independent layers:
      paper/main.tex, and paper/references.bib:
        - all 28/28 audited Lean declarations exist in source and appear in main.tex;
        - zero code occurrences of sorry, native_decide, axiom, unsafe,
-         implemented_by, or @[extern across all 41 Lean files;
-       - exact file count (41), total line count (38,151), mainTree leaf counts,
-         Orbit 1/2 DPLL tree counts, sp42Certs count (42), and blockCert0..5 params;
+         implemented_by, or @[extern across all 41 library Lean files and Solution.lean;
+       - exact file count (41), total line count (40,066 after Lean 4.36 module migration & lossless proof chunking),
+         mainTree leaf counts, Orbit 1/2 DPLL tree counts, sp42Certs count (42), and blockCert0..5 params;
        - all \\cite{...} keys in paper/main.tex resolve in paper/references.bib.
 """
 from fractions import Fraction
@@ -192,9 +192,9 @@ def check_lean_and_paper() -> None:
     total_lines = sum(sum(1 for _ in open(f, encoding="utf-8")) for f in lean_files)
     print(f"  Lean files: {len(lean_files)}, total lines: {total_lines:,}")
     assert len(lean_files) == 41, f"Expected 41 Lean files, found {len(lean_files)}"
-    assert total_lines == 38151, f"Expected 38151 lines, found {total_lines}"
+    assert total_lines == 40066, f"Expected 40066 lines, found {total_lines}"
 
-    # Zero escapes in code (outside comments/strings)
+    # Zero escapes in code (outside comments/strings) across library files + Solution.lean
     forbidden = [
         (r"\bsorry\b", "sorry"),
         (r"\bnative_decide\b", "native_decide"),
@@ -204,14 +204,16 @@ def check_lean_and_paper() -> None:
         (r"@\[extern\b", "@[extern"),
     ]
     all_code = {}
-    for f in lean_files:
+    hygiene_files = lean_files + [os.path.join(ROOT, "Solution.lean")]
+    for f in hygiene_files:
         raw = open(f, encoding="utf-8").read()
         code = strip_lean_comments(raw)
-        all_code[os.path.relpath(f, ROOT)] = code
+        if f in lean_files:
+            all_code[os.path.relpath(f, ROOT)] = code
         for pat, label in forbidden:
             if re.search(pat, code, re.M):
                 raise AssertionError(f"Forbidden token '{label}' found in {f}")
-    print("  Pure-kernel hygiene (zero sorry/native_decide/axiom/unsafe/implemented_by/extern): PASSED.")
+    print("  Pure-kernel hygiene across 41 library files + Solution.lean (zero sorry/native_decide/axiom/unsafe/implemented_by/extern): PASSED.")
 
     # Extract all 28 declarations from Audit.lean
     audit_txt = open(os.path.join(ROOT, "Audit.lean"), encoding="utf-8").read()

@@ -1,3 +1,5 @@
+module
+
 /-!
 # Exact Integer Degree-8 SOS Certificate for `F₂(|ψ⟩) ≥ 7/4` (Pure-Kernel `by rfl`)
 
@@ -7,6 +9,8 @@ zero `native_decide`, zero `Classical`) certifying:
 where each of the 6 reduced symmetric integer blocks `A_o` (sizes `33, 19, 23, 28, 23, 24`)
 satisfies `S_o² * A_o = W_o * W_oᵀ + E_o` with `E_o` strictly diagonally dominant.
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 

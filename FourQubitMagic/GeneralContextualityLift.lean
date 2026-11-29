@@ -1,4 +1,8 @@
+module
+
+public import FourQubitMagic.FourQubitContextualityCore
 import FourQubitMagic.FourQubitUnconditionalMUB
+import Mathlib.Tactic
 
 /-!
 # Universal Multi-Qubit Contextuality Density Lift (`n ≥ 4`, `ρₙ ≥ 5/17`) & General-`n` Triangle-Line Homomorphism
@@ -36,7 +40,7 @@ namespace GeneralContextualityLift
     For ANY `n` and ANY pairwise commuting triple `b₁, b₂, b₃ : PauliIdx n`, setting
     `a₁ = b₁ + b₂` and `a₂ = b₂ + b₃`, the sum of triangle cocycle bits equals the line bit
     `gammaBit a₁ a₂` identically (zero exceptions in any dimension). -/
-theorem general_n_triangle_line_bit {n : ℕ} (b₁ b₂ b₃ : PauliIdx n)
+public theorem general_n_triangle_line_bit {n : ℕ} (b₁ b₂ b₃ : PauliIdx n)
     (h12 : symp b₁ b₂ = 0) (h23 : symp b₂ b₃ = 0) (_h13 : symp b₁ b₃ = 0) :
     gammaBit b₁ b₂ + gammaBit b₂ b₃ + gammaBit b₁ b₃ = gammaBit (b₁ + b₂) (b₂ + b₃) := by
   have hsq2 : quadForm0 b₂ * quadForm0 b₂ + quadForm0 b₂ = 0 := by
@@ -59,7 +63,7 @@ theorem general_n_triangle_line_bit {n : ℕ} (b₁ b₂ b₃ : PauliIdx n)
 /-- **General-`n` Exact Triangle-Line Homomorphism (`±1` sign form)**:
     For EVERY `n` and EVERY pairwise commuting triple `b₁, b₂, b₃ : PauliIdx n`,
       `gammaSgn b₁ b₂ * gammaSgn b₂ b₃ * gammaSgn b₁ b₃ = gammaSgn (b₁ + b₂) (b₂ + b₃)`. -/
-theorem general_n_triangle_line_homomorphism {n : ℕ} (b₁ b₂ b₃ : PauliIdx n)
+public theorem general_n_triangle_line_homomorphism {n : ℕ} (b₁ b₂ b₃ : PauliIdx n)
     (h12 : symp b₁ b₂ = 0) (h23 : symp b₂ b₃ = 0) (h13 : symp b₁ b₃ = 0) :
     gammaSgn b₁ b₂ * gammaSgn b₂ b₃ * gammaSgn b₁ b₃ = gammaSgn (b₁ + b₂) (b₂ + b₃) := by
   have hb := general_n_triangle_line_bit b₁ b₂ b₃ h12 h23 h13
@@ -760,7 +764,7 @@ open GeneralContextualityLift
 /-- **Universal All-`n ≥ 4` Multi-Qubit Contextuality Density Theorem (`CD(W(2n-1, 2)) ≥ (5/17)|L|`)**:
     For EVERY `n ≥ 4` and EVERY Pauli sign assignment `s : PauliIdx n → ℤ` (`s 0 = 0`, `s p ∈ {±1}`),
       `5 * ((2^(2n) - 1) * (2^(2n - 1) - 2)) ≤ 17 * frustPairs (nzPts n) s`. -/
-theorem frustPairs_ge_five_seventeenths {n : ℕ} (hn : 4 ≤ n)
+public theorem frustPairs_ge_five_seventeenths {n : ℕ} (hn : 4 ≤ n)
     {s : PauliIdx n → ℤ} (hs : IsSignAssign s) :
     5 * ((2 ^ (2 * n) - 1) * (2 ^ (2 * n - 1) - 2)) ≤ 17 * frustPairs (nzPts n) s := by
   revert s hs
@@ -851,7 +855,7 @@ theorem frustPairs_ge_five_seventeenths {n : ℕ} (hn : 4 ≤ n)
       `signCubeSum n σ ≤ (7 / 17) * ((2^(2n) - 1) * (2^(2n - 1) - 2) / 2)`.
     At `n = 4`, this recovers exact `6615`; for all `n ≥ 5`, it unconditionally improves the
     best known general-`n` contextuality upper-bound factor from `3/5 = 0.600` to `7/17 ≈ 0.4118`. -/
-theorem signCubeSum_le_seven_seventeenths {n : ℕ} (hn : 4 ≤ n)
+public theorem signCubeSum_le_seven_seventeenths {n : ℕ} (hn : 4 ≤ n)
     (σ : PauliIdx n → ℝ) (h0 : σ 0 = 0)
     (hpm : ∀ p : PauliIdx n, p ≠ 0 → σ p = 1 ∨ σ p = -1) :
     signCubeSum n σ ≤

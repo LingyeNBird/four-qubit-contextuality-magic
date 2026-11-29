@@ -1,7 +1,29 @@
-import FourQubitMagic.FourQubitCDCertEngine
+module
+
+public import FourQubitMagic.FourQubitCDCertEngine
+
+@[expose] public section
 
 namespace FourQubitMagic
 namespace FourQubitCD
+
+private lemma cert56_of_parts (c : Cert56)
+    (h1 : ((0 < c.S) && (0 < c.K) &&
+      (c.s64.length == 63) &&
+      (c.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines c.s64 == c.fA0) &&
+      (c.di.length == 56) &&
+      (c.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas c.alphas &&
+      checkBetas c.s64 c.betas &&
+      (decide (computeLinI c + 56 * (c.mu : ℤ) < (c.S : ℤ) * (256 + 4 * (c.fA0 : ℤ)))) &&
+      checkALens 0 c.Arows) = true)
+    (h2 : checkQMatch c ((c.K : ℤ) * (c.K : ℤ)) 0 c.Qlow = true)
+    (h3 : checkAllRows c.QOFF c.Arows 0 c.Qlow c.Arows [] [] (List.replicate 56 0) = true) :
+    checkCert56 c = true := by
+  unfold checkCert56
+  rw [h1, h2, h3]
+  rfl
 
 def sp42Cert_1 : Cert56 where
   fA0 := 63
@@ -132,7 +154,30 @@ def sp42Cert_1 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_1_valid : checkCert56 sp42Cert_1 = true := by rfl
+private lemma sp42Cert_1_hdr :
+    ((0 < sp42Cert_1.S) && (0 < sp42Cert_1.K) &&
+      (sp42Cert_1.s64.length == 63) &&
+      (sp42Cert_1.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_1.s64 == sp42Cert_1.fA0) &&
+      (sp42Cert_1.di.length == 56) &&
+      (sp42Cert_1.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_1.alphas &&
+      checkBetas sp42Cert_1.s64 sp42Cert_1.betas &&
+      (decide (computeLinI sp42Cert_1 + 56 * (sp42Cert_1.mu : ℤ) < (sp42Cert_1.S : ℤ) * (256 + 4 * (sp42Cert_1.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_1.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_1_qmatch :
+    checkQMatch sp42Cert_1 ((sp42Cert_1.K : ℤ) * (sp42Cert_1.K : ℤ)) 0 sp42Cert_1.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_1_rows :
+    checkAllRows sp42Cert_1.QOFF sp42Cert_1.Arows 0 sp42Cert_1.Qlow sp42Cert_1.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_1_valid : checkCert56 sp42Cert_1 = true :=
+  cert56_of_parts sp42Cert_1 sp42Cert_1_hdr sp42Cert_1_qmatch sp42Cert_1_rows
 
 def sp42Cert_7 : Cert56 where
   fA0 := 92
@@ -263,7 +308,30 @@ def sp42Cert_7 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_7_valid : checkCert56 sp42Cert_7 = true := by rfl
+private lemma sp42Cert_7_hdr :
+    ((0 < sp42Cert_7.S) && (0 < sp42Cert_7.K) &&
+      (sp42Cert_7.s64.length == 63) &&
+      (sp42Cert_7.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_7.s64 == sp42Cert_7.fA0) &&
+      (sp42Cert_7.di.length == 56) &&
+      (sp42Cert_7.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_7.alphas &&
+      checkBetas sp42Cert_7.s64 sp42Cert_7.betas &&
+      (decide (computeLinI sp42Cert_7 + 56 * (sp42Cert_7.mu : ℤ) < (sp42Cert_7.S : ℤ) * (256 + 4 * (sp42Cert_7.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_7.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_7_qmatch :
+    checkQMatch sp42Cert_7 ((sp42Cert_7.K : ℤ) * (sp42Cert_7.K : ℤ)) 0 sp42Cert_7.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_7_rows :
+    checkAllRows sp42Cert_7.QOFF sp42Cert_7.Arows 0 sp42Cert_7.Qlow sp42Cert_7.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_7_valid : checkCert56 sp42Cert_7 = true :=
+  cert56_of_parts sp42Cert_7 sp42Cert_7_hdr sp42Cert_7_qmatch sp42Cert_7_rows
 
 def sp42Cert_13 : Cert56 where
   fA0 := 88
@@ -394,7 +462,30 @@ def sp42Cert_13 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_13_valid : checkCert56 sp42Cert_13 = true := by rfl
+private lemma sp42Cert_13_hdr :
+    ((0 < sp42Cert_13.S) && (0 < sp42Cert_13.K) &&
+      (sp42Cert_13.s64.length == 63) &&
+      (sp42Cert_13.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_13.s64 == sp42Cert_13.fA0) &&
+      (sp42Cert_13.di.length == 56) &&
+      (sp42Cert_13.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_13.alphas &&
+      checkBetas sp42Cert_13.s64 sp42Cert_13.betas &&
+      (decide (computeLinI sp42Cert_13 + 56 * (sp42Cert_13.mu : ℤ) < (sp42Cert_13.S : ℤ) * (256 + 4 * (sp42Cert_13.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_13.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_13_qmatch :
+    checkQMatch sp42Cert_13 ((sp42Cert_13.K : ℤ) * (sp42Cert_13.K : ℤ)) 0 sp42Cert_13.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_13_rows :
+    checkAllRows sp42Cert_13.QOFF sp42Cert_13.Arows 0 sp42Cert_13.Qlow sp42Cert_13.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_13_valid : checkCert56 sp42Cert_13 = true :=
+  cert56_of_parts sp42Cert_13 sp42Cert_13_hdr sp42Cert_13_qmatch sp42Cert_13_rows
 
 def sp42Cert_19 : Cert56 where
   fA0 := 84
@@ -525,7 +616,30 @@ def sp42Cert_19 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_19_valid : checkCert56 sp42Cert_19 = true := by rfl
+private lemma sp42Cert_19_hdr :
+    ((0 < sp42Cert_19.S) && (0 < sp42Cert_19.K) &&
+      (sp42Cert_19.s64.length == 63) &&
+      (sp42Cert_19.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_19.s64 == sp42Cert_19.fA0) &&
+      (sp42Cert_19.di.length == 56) &&
+      (sp42Cert_19.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_19.alphas &&
+      checkBetas sp42Cert_19.s64 sp42Cert_19.betas &&
+      (decide (computeLinI sp42Cert_19 + 56 * (sp42Cert_19.mu : ℤ) < (sp42Cert_19.S : ℤ) * (256 + 4 * (sp42Cert_19.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_19.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_19_qmatch :
+    checkQMatch sp42Cert_19 ((sp42Cert_19.K : ℤ) * (sp42Cert_19.K : ℤ)) 0 sp42Cert_19.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_19_rows :
+    checkAllRows sp42Cert_19.QOFF sp42Cert_19.Arows 0 sp42Cert_19.Qlow sp42Cert_19.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_19_valid : checkCert56 sp42Cert_19 = true :=
+  cert56_of_parts sp42Cert_19 sp42Cert_19_hdr sp42Cert_19_qmatch sp42Cert_19_rows
 
 def sp42Cert_25 : Cert56 where
   fA0 := 91
@@ -656,7 +770,30 @@ def sp42Cert_25 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_25_valid : checkCert56 sp42Cert_25 = true := by rfl
+private lemma sp42Cert_25_hdr :
+    ((0 < sp42Cert_25.S) && (0 < sp42Cert_25.K) &&
+      (sp42Cert_25.s64.length == 63) &&
+      (sp42Cert_25.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_25.s64 == sp42Cert_25.fA0) &&
+      (sp42Cert_25.di.length == 56) &&
+      (sp42Cert_25.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_25.alphas &&
+      checkBetas sp42Cert_25.s64 sp42Cert_25.betas &&
+      (decide (computeLinI sp42Cert_25 + 56 * (sp42Cert_25.mu : ℤ) < (sp42Cert_25.S : ℤ) * (256 + 4 * (sp42Cert_25.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_25.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_25_qmatch :
+    checkQMatch sp42Cert_25 ((sp42Cert_25.K : ℤ) * (sp42Cert_25.K : ℤ)) 0 sp42Cert_25.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_25_rows :
+    checkAllRows sp42Cert_25.QOFF sp42Cert_25.Arows 0 sp42Cert_25.Qlow sp42Cert_25.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_25_valid : checkCert56 sp42Cert_25 = true :=
+  cert56_of_parts sp42Cert_25 sp42Cert_25_hdr sp42Cert_25_qmatch sp42Cert_25_rows
 
 def sp42Cert_31 : Cert56 where
   fA0 := 91
@@ -787,7 +924,30 @@ def sp42Cert_31 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_31_valid : checkCert56 sp42Cert_31 = true := by rfl
+private lemma sp42Cert_31_hdr :
+    ((0 < sp42Cert_31.S) && (0 < sp42Cert_31.K) &&
+      (sp42Cert_31.s64.length == 63) &&
+      (sp42Cert_31.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_31.s64 == sp42Cert_31.fA0) &&
+      (sp42Cert_31.di.length == 56) &&
+      (sp42Cert_31.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_31.alphas &&
+      checkBetas sp42Cert_31.s64 sp42Cert_31.betas &&
+      (decide (computeLinI sp42Cert_31 + 56 * (sp42Cert_31.mu : ℤ) < (sp42Cert_31.S : ℤ) * (256 + 4 * (sp42Cert_31.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_31.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_31_qmatch :
+    checkQMatch sp42Cert_31 ((sp42Cert_31.K : ℤ) * (sp42Cert_31.K : ℤ)) 0 sp42Cert_31.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_31_rows :
+    checkAllRows sp42Cert_31.QOFF sp42Cert_31.Arows 0 sp42Cert_31.Qlow sp42Cert_31.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_31_valid : checkCert56 sp42Cert_31 = true :=
+  cert56_of_parts sp42Cert_31 sp42Cert_31_hdr sp42Cert_31_qmatch sp42Cert_31_rows
 
 def sp42Cert_37 : Cert56 where
   fA0 := 92
@@ -918,7 +1078,30 @@ def sp42Cert_37 : Cert56 where
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
-theorem sp42Cert_37_valid : checkCert56 sp42Cert_37 = true := by rfl
+private lemma sp42Cert_37_hdr :
+    ((0 < sp42Cert_37.S) && (0 < sp42Cert_37.K) &&
+      (sp42Cert_37.s64.length == 63) &&
+      (sp42Cert_37.s64.all fun x => x == 1 || x == -1) &&
+      (countFrustWlines sp42Cert_37.s64 == sp42Cert_37.fA0) &&
+      (sp42Cert_37.di.length == 56) &&
+      (sp42Cert_37.di.foldl (· + ·) 0 == 0) &&
+      checkAlphas sp42Cert_37.alphas &&
+      checkBetas sp42Cert_37.s64 sp42Cert_37.betas &&
+      (decide (computeLinI sp42Cert_37 + 56 * (sp42Cert_37.mu : ℤ) < (sp42Cert_37.S : ℤ) * (256 + 4 * (sp42Cert_37.fA0 : ℤ)))) &&
+      checkALens 0 sp42Cert_37.Arows) = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_37_qmatch :
+    checkQMatch sp42Cert_37 ((sp42Cert_37.K : ℤ) * (sp42Cert_37.K : ℤ)) 0 sp42Cert_37.Qlow = true := by rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma sp42Cert_37_rows :
+    checkAllRows sp42Cert_37.QOFF sp42Cert_37.Arows 0 sp42Cert_37.Qlow sp42Cert_37.Arows [] [] (List.replicate 56 0) = true := by rfl
+
+theorem sp42Cert_37_valid : checkCert56 sp42Cert_37 = true :=
+  cert56_of_parts sp42Cert_37 sp42Cert_37_hdr sp42Cert_37_qmatch sp42Cert_37_rows
 
 end FourQubitCD
 end FourQubitMagic

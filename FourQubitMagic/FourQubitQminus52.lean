@@ -1,4 +1,7 @@
-import FourQubitMagic.FourQubitContextualityCore
+module
+
+public import FourQubitMagic.FourQubitContextualityCore
+import Mathlib.Tactic
 
 set_option linter.constructorNameAsVariable false
 
@@ -10,6 +13,8 @@ Proves `qminus52_le13_classified`: any 3-qubit sign assignment `s3` with
 (preserving `Qminus c0_09`) and a 3-qubit gauge to one of the 3 canonical orbit
 representatives `rep27[0..2]` (`f₂₇ = 9, 12, 13`).
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 
@@ -342,7 +347,7 @@ private lemma strictMono_of_step {n : Nat} {f : Nat → Nat}
   rwa [show i + (j - i) = j by omega] at h
 
 /-- Unpacked structural facts from `checkPart1Tables_ok`. -/
-private lemma part1_tables_spec :
+lemma part1_tables_spec :
     (A27_list.length = 27 ∧ B36_list.length = 36 ∧ V11_list.length = 11 ∧ C16_list.length = 16) ∧
     (∀ i < 27, A27_val i ≠ 0 ∧ A27_val i < 64 ∧ Q3_form 9 (A27_val i) = 0) ∧
     (∀ i < 26, A27_val i < A27_val (i + 1)) ∧

@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import FourQubitMagic.GeneralLowerBound
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import FourQubitMagic.GeneralLowerBound
+import Mathlib.Tactic
 
 /-!
 # 4-Qubit Spectral, Self-Duality, and Symplectic Turán Infrastructure
@@ -24,6 +27,8 @@ standard three axioms `[propext, Classical.choice, Quot.sound]` only):
      `A(Z₁₇) < 28`, `A(Z₁₈) < 32`) plus the exact weighted 15-mask anticommutation lower bound
      `W_anti(w) ≥ 2 (1 + W_out)(5 + W_in)` via isotropic-radical induction (`r = 3 → 2 → 1 → 0`).
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 
@@ -554,7 +559,7 @@ lemma lagrangian_perp_eq_and_card_anticomm {L : Finset (PauliIdx 4)} (hL : IsLag
   have hnot : ¬(∀ p ∈ L, symp u p = 0) := fun h => hu ((hiff u).mp h)
   have hsum : ∑ y ∈ L, (sympSign u y : ℝ) = 0 := by
     have hs := sum_sympSign_isoSub hL u
-    split_ifs at hs
+    rw [if_neg hnot] at hs
     exact hs
   let L0 := L.filter fun p => symp u p = 0
   let L1 := L.filter fun p => symp u p = 1
@@ -1481,7 +1486,7 @@ lemma val_D_le_excess {L : Finset (PauliIdx 4)} (hL : IsLagrangian L)
           rw [hseq]; push_cast; ring
         rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, sum_sympSign_isoSub hL u]
         have hnot : ¬(∀ y ∈ L, symp u y = 0) := fun ha => huL ((lagrangian_perp_eq_and_card_anticomm hL).1 u |>.mp ha)
-        split_ifs; ring
+        rw [if_neg hnot]; ring
       rw [Finset.sum_eq_zero hzero] at h16; linarith
     have heq : ∑ x ∈ Finset.univ \ L, (sympSign u x : ℝ) * h x =
         ∑ x ∈ Finset.univ \ L, (sympSign u x : ℝ) * s x -
@@ -1557,7 +1562,7 @@ lemma val_D_le_excess {L : Finset (PauliIdx 4)} (hL : IsLagrangian L)
           rw [sympSign_add_right]; simp [sympSign, symp_self]
       rw [himg, sum_sympSign_isoSub hL u]
       have hnot : ¬(∀ y ∈ L, symp u y = 0) := fun ha => huL ((lagrangian_perp_eq_and_card_anticomm hL).1 u |>.mp ha)
-      split_ifs; ring
+      rw [if_neg hnot]; ring
     rw [h1, h2, h3, hcard_out]; ring
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ \ L) h v
   rw [hinner, hv2] at hcs

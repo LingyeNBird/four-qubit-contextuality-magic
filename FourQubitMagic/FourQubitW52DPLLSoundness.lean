@@ -1,4 +1,7 @@
-import FourQubitMagic.FourQubitW52DPLL
+module
+
+public import FourQubitMagic.FourQubitW52DPLL
+import Mathlib.Tactic
 
 set_option linter.constructorNameAsVariable false
 
@@ -12,6 +15,8 @@ Proves:
 4. Master DPLL soundness `sound_checkTree36` (`S, G, U, M, O`) and stabilizer coverage `orbit_dpll_hits_sp42`
    covering BOTH Orbit 2 (`f₂₇ = 13`) and Orbit 1 (`f₂₇ = 12`).
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 

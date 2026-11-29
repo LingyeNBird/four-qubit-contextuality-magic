@@ -1,4 +1,7 @@
-import FourQubitMagic.FourQubitContextualityCore
+module
+
+public import FourQubitMagic.FourQubitContextualityCore
+import Mathlib.Tactic
 
 set_option linter.constructorNameAsVariable false
 
@@ -11,6 +14,8 @@ for ANY 4-qubit sign assignment `s4` on `Q⁻(7,2) = Q(6,2) ⊔ B₅₆` satisfy
 minimality condition at `c₀ = 0x88`, if `restrictA s4` is `Sp(6,2)`-equivalent to any certified
 orbit representative `cert.s64`, then `frustPairs (Qminus c0_88) s4 ≥ 315 * 6`!
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 

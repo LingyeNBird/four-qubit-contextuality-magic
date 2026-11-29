@@ -1,4 +1,17 @@
+module
+
+public import FourQubitMagic.FourQubitContextualityCore
 import FourQubitMagic.FourQubitUnconditionalMUB
+import FourQubitMagic.FourQubitCDCerts
+import FourQubitMagic.FourQubitQminus52
+import FourQubitMagic.FourQubitW52DPLLSoundness
+import FourQubitMagic.FourQubitW52Orbit0Soundness
+import FourQubitMagic.FourQubitW52Orbit2a
+import FourQubitMagic.FourQubitW52Orbit2b
+import FourQubitMagic.FourQubitW52Orbit1a
+import FourQubitMagic.FourQubitW52Orbit1b
+import FourQubitMagic.FourQubitW52Orbit1c
+import Mathlib.Tactic
 
 /-!
 # Exact 4-Qubit Symplectic Contextuality Degrees: `CD(Q⁻(7,2)) = 315` and `CD(W(7,2)) = 1575`
@@ -202,7 +215,7 @@ private theorem frustPairs_Qminus88_ge_315 {s4 : PauliIdx 4 → ℤ} (hs4 : IsSi
 
 /-- Explicit 4-qubit spike sign assignment (`+1` on pure-`X`/`Z` axes, `-1` elsewhere)
     achieving `CD(W(7,2)) = 1575` and `CD(Q⁻(7,2)) = 315` simultaneously on ALL 120 elliptic quadrics! -/
-def spikeSign4 (p : PauliIdx 4) : ℤ :=
+@[expose] public def spikeSign4 (p : PauliIdx 4) : ℤ :=
   if p = 0 then 0 else if p.1 = 0 ∨ p.2 = 0 then 1 else -1
 
 lemma spikeSign4_isSignAssign : IsSignAssign spikeSign4 := by
@@ -734,6 +747,8 @@ end FourQubitCDExact
 
 open FourQubitCDExact
 
+public section
+
 /-- **Unconditional Lower Bound `CD(Q⁻(7,2)) ≥ 315`** on EVERY one of the 120 elliptic quadrics! -/
 theorem frustPairs_Qminus72_ge_315 {c : PauliIdx 4} (hc : c ∈ ellCenters 4)
     {s : PauliIdx 4 → ℤ} (hs : IsSignAssign s) :
@@ -810,5 +825,7 @@ theorem signCubeSum_four_max_eq_6615 :
   rw [hseq, frustPairs_W72_spikeSign4] at hbr
   norm_num at hbr ⊢
   exact hbr
+
+end
 
 end FourQubitMagic

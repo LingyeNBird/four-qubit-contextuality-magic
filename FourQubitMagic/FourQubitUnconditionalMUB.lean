@@ -1,3 +1,6 @@
+module
+
+public import FourQubitMagic.GeneralLowerBound
 import FourQubitMagic.FourQubitContextualityMUB
 import FourQubitMagic.FourQubitCDCerts
 import FourQubitMagic.FourQubitQminus52
@@ -8,6 +11,7 @@ import FourQubitMagic.FourQubitW52Orbit2b
 import FourQubitMagic.FourQubitW52Orbit1a
 import FourQubitMagic.FourQubitW52Orbit1b
 import FourQubitMagic.FourQubitW52Orbit1c
+import Mathlib.Tactic
 
 /-!
 # Unconditional 4-Qubit Contextuality Degree (`CD(W(7,2)) ≥ 1575`) and Strict MUB Separation (`F₄(|ψ⟩) > 31/16`)
@@ -40,6 +44,8 @@ with **zero `sorry`**, **zero `native_decide`**, and **standard three axioms onl
   Combines `signCubeSum_four_le_6615` with the 174-leaf adaptive spectral + symplectic Turán certificate
   to prove `(31 / 16 : ℝ) < pauliMoment4 4 ψ` unconditionally for EVERY 4-qubit pure quantum state!
 -/
+
+public section
 
 namespace FourQubitMagic
 

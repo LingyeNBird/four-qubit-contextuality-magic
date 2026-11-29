@@ -1,4 +1,7 @@
-import FourQubitMagic.GeneralLowerBound
+module
+
+public import FourQubitMagic.GeneralLowerBound
+import Mathlib.Tactic
 
 /-!
 # 4-Qubit Pauli Contextuality Core: Symplectic Transvections, Double Counting & `W(5,2)` Lift
@@ -7,6 +10,8 @@ Establishes the exact algebraic and combinatorial infrastructure reducing the 4-
 contextuality bound `signCubeSum 4 σ ≤ 6615` (`CD(W(7,2)) ≥ 1575`) to the canonical minimal-slice
 classification on `Q⁻(7,2) = Q(6,2) ⊔ B₅₆`, `W(5,2)`, and `Q⁻(5,2)`.
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 
@@ -54,21 +59,21 @@ def ApauliNat (p3 : Nat) : Nat :=
 def proj43Nat (p4 : Nat) : Nat :=
   (((p4 >>> 4) &&& 7) <<< 3) ||| (p4 &&& 7)
 
-private lemma lift34Nat_lt (p3 : Nat) (hp : p3 < 64) : lift34Nat p3 < 256 := by
+lemma lift34Nat_lt (p3 : Nat) (hp : p3 < 64) : lift34Nat p3 < 256 := by
   have h1 : (p3 >>> 3) <<< 4 < 256 := by
     simp only [Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq]; norm_num; omega
   have h2 : p3 &&& 7 < 256 := by
     rw [Nat.and_two_pow_sub_one_eq_mod p3 3]; norm_num; omega
   exact Nat.or_lt_two_pow (n := 8) h1 h2
 
-private lemma ApauliNat_lt (p3 : Nat) (hp : p3 < 64) : ApauliNat p3 < 256 := by
+lemma ApauliNat_lt (p3 : Nat) (hp : p3 < 64) : ApauliNat p3 < 256 := by
   unfold ApauliNat
   have h1 := lift34Nat_lt p3 hp
   split_ifs
   · exact Nat.xor_lt_two_pow (n := 8) h1 (by omega)
   · simpa using h1
 
-private lemma proj43Nat_lt (p4 : Nat) : proj43Nat p4 < 64 := by
+lemma proj43Nat_lt (p4 : Nat) : proj43Nat p4 < 64 := by
   have h1 : ((p4 >>> 4) &&& 7) <<< 3 < 64 := by
     rw [Nat.and_two_pow_sub_one_eq_mod _ 3, Nat.shiftLeft_eq]; norm_num; omega
   have h2 : p4 &&& 7 < 64 := by

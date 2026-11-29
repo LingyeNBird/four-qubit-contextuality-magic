@@ -1,5 +1,7 @@
-import FourQubitMagic.FourQubitQminus52
-import FourQubitMagic.FourQubitCDCerts
+module
+
+public import FourQubitMagic.FourQubitQminus52
+public import FourQubitMagic.FourQubitCDCerts
 
 set_option linter.constructorNameAsVariable false
 
@@ -10,6 +12,8 @@ Provides the pure-kernel verifier (`checkStabCovers`, `checkPatList`, `checkTree
 complete soundness theorem for ruling out Orbit 2 (`f₂₇ = 13`) and classifying Orbit 1 (`f₂₇ = 12`)
 into the 42 certified `Sp(6,2)` orbits `sp42Certs`.
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 
@@ -378,6 +382,121 @@ def checkDPLLCoreTables : Bool :=
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 4000000 in
 lemma checkDPLLCoreTables_ok : checkDPLLCoreTables = true := by rfl
+
+/-! ### Section 3: Pure-Init Chunking & Subtree-Splitting Combinators for Low-Memory Checking -/
+
+lemma checkPatList_append_init (tbl : Orb36Tables) (o12 : List Nat)
+    (a b : List (Nat × Tree36))
+    (ha : checkPatList tbl o12 a = true)
+    (hb : checkPatList tbl o12 b = true) :
+    checkPatList tbl o12 (a ++ b) = true := by
+  induction a with
+  | nil => exact hb
+  | cons hd tl ih =>
+    cases hd with
+    | mk pat tr =>
+      rw [List.cons_append]
+      unfold checkPatList at ha ⊢
+      cases h : initPatSimd tbl o12 pat 12 0 0 0 0 0 with
+      | mk ok st =>
+        rw [h] at ha
+        dsimp only at ha ⊢
+        cases ok
+        · simp at ha
+        · cases hc : checkTree36 tbl st.1 st.2.1 st.2.2.1 st.2.2.2.1 st.2.2.2.2 tr
+          · rw [hc] at ha; simp at ha
+          · rw [hc] at ha; simp only [Bool.true_and] at ha ⊢; exact ih ha
+
+lemma checkPatList_take_drop (tbl : Orb36Tables) (o12 : List Nat) (k : Nat)
+    (L : List (Nat × Tree36))
+    (h1 : checkPatList tbl o12 (L.take k) = true)
+    (h2 : checkPatList tbl o12 (L.drop k) = true) :
+    checkPatList tbl o12 L = true := by
+  rw [← List.take_append_drop k L]
+  exact checkPatList_append_init tbl o12 (L.take k) (L.drop k) h1 h2
+
+def patAt (L : List (Nat × Tree36)) (idx : Nat) : Nat :=
+  (L.getD idx (0, Tree36.G [])).1
+
+def treeAt (L : List (Nat × Tree36)) (idx : Nat) : Tree36 :=
+  (L.getD idx (0, Tree36.G [])).2
+
+def checkTree36At (tbl : Orb36Tables) (am nm fc cpVec cnVec : Nat) (t : Tree36) : List Bool → Bool
+  | [] => checkTree36 tbl am nm fc cpVec cnVec t
+  | b :: bs =>
+    match t with
+    | Tree36.S u l r =>
+      let bit := Nat.shiftLeft 1 u
+      let am' := Nat.lor am bit
+      let sh := Nat.mul 4 u
+      let pI := tbl.pInc.getD u 0
+      let nI := tbl.nInc.getD u 0
+      if b then
+        checkTree36At tbl am' (Nat.lor nm bit) (Nat.add fc (Nat.land (Nat.shiftRight cnVec sh) 15))
+          (Nat.add cpVec pI) (Nat.add cnVec nI) r bs
+      else
+        checkTree36At tbl am' nm (Nat.add fc (Nat.land (Nat.shiftRight cpVec sh) 15))
+          (Nat.add cpVec nI) (Nat.add cnVec pI) l bs
+    | _ => false
+
+def checkTree36NodeOk (am : Nat) (t : Tree36) : List Bool → Bool
+  | [] =>
+    match t with
+    | Tree36.S u _ _ => Nat.ble u 35 && Nat.beq (Nat.land (Nat.shiftRight am u) 1) 0
+    | _ => false
+  | b :: bs =>
+    match t with
+    | Tree36.S u l r =>
+      checkTree36NodeOk (Nat.lor am (Nat.shiftLeft 1 u)) (if b then r else l) bs
+    | _ => false
+
+lemma checkTree36At_split (tbl : Orb36Tables) (am nm fc cpVec cnVec : Nat) (t : Tree36) (p : List Bool)
+    (hu : checkTree36NodeOk am t p = true)
+    (hl : checkTree36At tbl am nm fc cpVec cnVec t (p ++ [false]) = true)
+    (hr : checkTree36At tbl am nm fc cpVec cnVec t (p ++ [true]) = true) :
+    checkTree36At tbl am nm fc cpVec cnVec t p = true := by
+  induction p generalizing am nm fc cpVec cnVec t with
+  | nil =>
+    cases t with
+    | S u l r =>
+      simp only [checkTree36NodeOk, List.nil_append, checkTree36At, Bool.false_eq_true, ↓reduceIte] at hu hl hr ⊢
+      unfold checkTree36
+      dsimp only
+      rw [hu, hl, hr]
+      rfl
+    | G _ => simp [checkTree36NodeOk] at hu
+    | U _ => simp [checkTree36NodeOk] at hu
+    | M _ => simp [checkTree36NodeOk] at hu
+    | O _ _ => simp [checkTree36NodeOk] at hu
+  | cons b bs ih =>
+    cases t with
+    | S u l r =>
+      cases b
+      · simp only [checkTree36NodeOk, List.cons_append, checkTree36At, Bool.false_eq_true, ↓reduceIte] at hu hl hr ⊢
+        exact ih _ _ _ _ _ l hu hl hr
+      · simp only [checkTree36NodeOk, List.cons_append, checkTree36At, ↓reduceIte] at hu hl hr ⊢
+        exact ih _ _ _ _ _ r hu hl hr
+    | G _ => simp [checkTree36NodeOk] at hu
+    | U _ => simp [checkTree36NodeOk] at hu
+    | M _ => simp [checkTree36NodeOk] at hu
+    | O _ _ => simp [checkTree36NodeOk] at hu
+
+lemma checkPatList_singleton_at (tbl : Orb36Tables) (o12 : List Nat) (L : List (Nat × Tree36)) (idx : Nat)
+    (heq : (L.drop idx).take 1 = [(patAt L idx, treeAt L idx)])
+    (hok : (initPatSimd tbl o12 (patAt L idx) 12 0 0 0 0 0).1 = true)
+    (ht : let st := (initPatSimd tbl o12 (patAt L idx) 12 0 0 0 0 0).2
+          checkTree36At tbl st.1 st.2.1 st.2.2.1 st.2.2.2.1 st.2.2.2.2 (treeAt L idx) [] = true) :
+    checkPatList tbl o12 ((L.drop idx).take 1) = true := by
+  rw [heq]
+  unfold checkPatList
+  cases h : initPatSimd tbl o12 (patAt L idx) 12 0 0 0 0 0 with
+  | mk ok st =>
+    rw [h] at hok ht
+    dsimp only at hok ht ⊢
+    rw [hok]
+    simp only [checkPatList, checkTree36At] at ht ⊢
+    rw [ht]
+    rfl
 
 end FourQubitCD
 

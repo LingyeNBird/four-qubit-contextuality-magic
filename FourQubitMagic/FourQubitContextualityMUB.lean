@@ -1,4 +1,8 @@
+module
+
+public import FourQubitMagic.GeneralLowerBound
 import FourQubitMagic.FourQubitSpectralAndTuran
+import Mathlib.Tactic
 
 /-!
 # 4-Qubit Pure-State Fourth Moment Exceeds the MUB Threshold under `CD(W(7,2)) ≥ 1575`
@@ -117,19 +121,19 @@ def quadPosGe (A B C u : Frac) : Bool :=
     if du.nonneg then (A * u * u + B * u + C).pos
     else (Frac.ofInt 4 * A * C - B * B).pos
 
-inductive MaskCert where
+public inductive MaskCert where
   | b (w0 w1 w2 w3 : Nat)
   | q (segs : List (Nat × Nat))
   deriving Inhabited
 
-inductive LeafCert where
+public inductive LeafCert where
   | a15 (mode xcap s13 : Nat) (uph : Bool) (sk : Nat)
   | a16 (mode xcap s13 : Nat) (uph : Bool) (sk : Nat)
   | a17 (mode xcap s13 : Nat) (uph : Bool) (sk : Nat)
   | a18 (mode xcap s13 : Nat) (uph : Bool) (sk : Nat)
   | masks (mode xcap s13 : Nat) (ms : Array MaskCert)
 
-inductive CertTree where
+public inductive CertTree where
   | empty
   | leaf (c : LeafCert)
   | split (dim mid : Nat) (lo hi : CertTree)
@@ -377,7 +381,7 @@ def checkLeaf (A0 A1 A2 A3 B0 B1 B2 B3 : Int) : LeafCert → Bool
 def imax (a b : Int) : Int := if a ≤ b then b else a
 def imin (a b : Int) : Int := if a ≤ b then a else b
 
-def checkTree (A0 A1 A2 A3 B0 B1 B2 B3 : Int) : CertTree → Bool
+public def checkTree (A0 A1 A2 A3 B0 B1 B2 B3 : Int) : CertTree → Bool
   | .empty =>
     let nA1 := imax A1 A0; let nA2 := imax A2 nA1; let nA3 := imax A3 nA2
     let nB2 := imin B2 B3; let nB1 := imin B1 nB2; let nB0 := imin B0 nB1
@@ -3508,7 +3512,61 @@ private lemma sound_checkTree {ψ : QState 4} {ctx : StateCtx ψ} :
 
 /-! ### Section 5: Embedded 174-Leaf Witness Tree & Main Theorem -/
 
-def mainTree : CertTree :=
+private def checkTreeAt (A0 A1 A2 A3 B0 B1 B2 B3 : Int) (t : CertTree) : List Bool → Bool
+  | [] => checkTree A0 A1 A2 A3 B0 B1 B2 B3 t
+  | b :: bs =>
+    match t with
+    | .split dim mid lo hi =>
+      let nA1 := imax A1 A0; let nA2 := imax A2 nA1; let nA3 := imax A3 nA2
+      let nB2 := imin B2 B3; let nB1 := imin B1 nB2; let nB0 := imin B0 nB1
+      let m : Int := mid
+      match dim with
+      | 0 => if b then checkTreeAt (imax A0 m) nA1 nA2 nA3 nB0 nB1 nB2 B3 hi bs
+             else checkTreeAt A0 nA1 nA2 nA3 (imin nB0 m) nB1 nB2 B3 lo bs
+      | 1 => if b then checkTreeAt A0 (imax nA1 m) nA2 nA3 nB0 nB1 nB2 B3 hi bs
+             else checkTreeAt A0 nA1 nA2 nA3 nB0 (imin nB1 m) nB2 B3 lo bs
+      | 2 => if b then checkTreeAt A0 nA1 (imax nA2 m) nA3 nB0 nB1 nB2 B3 hi bs
+             else checkTreeAt A0 nA1 nA2 nA3 nB0 nB1 (imin nB2 m) B3 lo bs
+      | 3 => if b then checkTreeAt A0 nA1 nA2 (imax nA3 m) nB0 nB1 nB2 B3 hi bs
+             else checkTreeAt A0 nA1 nA2 nA3 nB0 nB1 nB2 (imin B3 m) lo bs
+      | _ => false
+    | _ => false
+
+private def isSplitAt (t : CertTree) : List Bool → Bool
+  | [] => match t with | .split dim _ _ _ => decide (dim < 4) | _ => false
+  | b :: bs => match t with | .split _ _ lo hi => isSplitAt (if b then hi else lo) bs | _ => false
+
+private lemma checkTreeAt_split (A0 A1 A2 A3 B0 B1 B2 B3 : Int) (t : CertTree) (p : List Bool)
+    (hs : isSplitAt t p = true)
+    (hl : checkTreeAt A0 A1 A2 A3 B0 B1 B2 B3 t (p ++ [false]) = true)
+    (hr : checkTreeAt A0 A1 A2 A3 B0 B1 B2 B3 t (p ++ [true]) = true) :
+    checkTreeAt A0 A1 A2 A3 B0 B1 B2 B3 t p = true := by
+  induction p generalizing A0 A1 A2 A3 B0 B1 B2 B3 t with
+  | nil =>
+    cases t with
+    | split dim mid lo hi =>
+      simp only [isSplitAt, decide_eq_true_eq] at hs
+      match dim, hs with
+      | 0, _ | 1, _ | 2, _ | 3, _ =>
+        simp only [List.nil_append, checkTreeAt, Bool.false_eq_true, ↓reduceIte] at hl hr ⊢
+        unfold checkTree; dsimp only; rw [hl, hr]; rfl
+    | empty => simp [isSplitAt] at hs
+    | leaf _ => simp [isSplitAt] at hs
+  | cons b bs ih =>
+    cases t with
+    | split dim mid lo hi =>
+      simp only [List.cons_append, checkTreeAt] at hl hr ⊢
+      simp only [isSplitAt] at hs
+      match dim with
+      | 0 | 1 | 2 | 3 =>
+        cases b
+        · simp only [Bool.false_eq_true, ↓reduceIte] at hs hl hr ⊢; exact ih _ _ _ _ _ _ _ _ lo hs hl hr
+        · simp only [↓reduceIte] at hs hl hr ⊢; exact ih _ _ _ _ _ _ _ _ hi hs hl hr
+      | dim + 4 => simp at hl
+    | empty => simp [isSplitAt] at hs
+    | leaf _ => simp [isSplitAt] at hs
+
+public def mainTree : CertTree :=
 .split 0 16
   (
     .split 1 16
@@ -4550,9 +4608,72 @@ def mainTree : CertTree :=
   )
 
 set_option maxHeartbeats 800000 in
-/-- Pure kernel verification of all 174 leaves of `mainTree` (zero `native_decide`, zero `sorry`)! -/
-theorem mainTree_valid : checkTree 0 0 0 0 32 32 32 32 mainTree = true := by
+private lemma mainTree_sub_L : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [false] = true := by
   decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLLL : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, false, false] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRL : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, false] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRLLLL : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, false, false] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRLLLRL : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, false, true, false] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRLLLRR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, false, true, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRLLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RLRRR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRLLLLL : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, false, false, false] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRLLLLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, false, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRLLLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRLLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRLR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, false, true] = true := by
+  decide
+
+set_option maxHeartbeats 800000 in
+private lemma mainTree_sub_RRR : checkTreeAt 0 0 0 0 32 32 32 32 mainTree [true, true, true] = true := by
+  decide
+
+/-- Pure kernel verification of all 174 leaves of `mainTree` (zero `native_decide`, zero `sorry`)! -/
+public theorem mainTree_valid : checkTree 0 0 0 0 32 32 32 32 mainTree = true :=
+  (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [] (by rfl) mainTree_sub_L (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, false] (by rfl) mainTree_sub_RLLL mainTree_sub_RLLR) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true] (by rfl) mainTree_sub_RLRL (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true, true] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, false] (by rfl) mainTree_sub_RLRRLLLL (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, false, true, true, false, false, false, true] (by rfl) mainTree_sub_RLRRLLLRL mainTree_sub_RLRRLLLRR)) mainTree_sub_RLRRLLR) mainTree_sub_RLRRLR) mainTree_sub_RLRRR))) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, true] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, true, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, true, false, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, false] (by rfl) (checkTreeAt_split 0 0 0 0 32 32 32 32 mainTree [true, true, false, false, false, false] (by rfl) mainTree_sub_RRLLLLL mainTree_sub_RRLLLLR) mainTree_sub_RRLLLR) mainTree_sub_RRLLR) mainTree_sub_RRLR) mainTree_sub_RRR)))
 
 end FourQubitMUB
 
@@ -4562,7 +4683,7 @@ end FourQubitMUB
     EVERY 4-qubit pure quantum state strictly exceeds the 4-qubit Pauli-covariant MUB threshold:
       `F₄(|ψ⟩) = ∑_{p ∈ 𝔽₂⁸} |⟨ψ|P_p|ψ⟩|⁴ > 31 / 16`.
     Proved with zero `sorry`, zero `native_decide`, and standard three axioms only. -/
-theorem pauliMoment4_four_gt_mub_of_contextuality_1575
+public theorem pauliMoment4_four_gt_mub_of_contextuality_1575
     (hCD : ∀ σ : PauliIdx 4 → ℝ, σ 0 = 0 →
       (∀ p : PauliIdx 4, p ≠ 0 → σ p = 1 ∨ σ p = -1) → signCubeSum 4 σ ≤ 6615)
     {ψ : QState 4} (hunit : IsUnitState ψ) :

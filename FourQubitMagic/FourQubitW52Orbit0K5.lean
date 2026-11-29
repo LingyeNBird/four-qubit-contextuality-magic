@@ -1,4 +1,8 @@
-import FourQubitMagic.FourQubitW52Orbit0
+module
+
+public import FourQubitMagic.FourQubitW52Orbit0
+
+public section
 
 namespace FourQubitMagic
 

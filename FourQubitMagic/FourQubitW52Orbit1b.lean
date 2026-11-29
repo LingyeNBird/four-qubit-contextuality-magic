@@ -1,4 +1,8 @@
-import FourQubitMagic.FourQubitW52DPLL
+module
+
+public import FourQubitMagic.FourQubitW52DPLL
+
+@[expose] public section
 
 namespace FourQubitMagic
 namespace FourQubitCD
@@ -46,7 +50,146 @@ def orb1_trees_b : List (Nat × Tree36) := [
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 16000000 in
-theorem orb1_trees_b_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_b = true := by rfl
+private lemma orb1_trees_b_valid_c0 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.take 2) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_c1 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_b.drop 2).take 3) = true := by rfl
+
+private def orb1_trees_b_valid_i5_st := (initPatSimd orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (patAt orb1_trees_b 5) 12 0 0 0 0 0).2
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_L :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RL :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRL :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLLLL :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLLLRLL :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, true, false, false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLLLRLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, true, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLLLRR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, true, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i5_sub_RRRR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, true] = true := by rfl
+
+private lemma orb1_trees_b_valid_i5_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_b.drop 5).take 1) = true :=
+  checkPatList_singleton_at orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_b 5 (by rfl) (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [] (by rfl) orb1_trees_b_valid_i5_sub_L (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true] (by rfl) orb1_trees_b_valid_i5_sub_RL (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true] (by rfl) orb1_trees_b_valid_i5_sub_RRL (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false] (by rfl) orb1_trees_b_valid_i5_sub_RRRLLLL (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, true] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i5_st.1 orb1_trees_b_valid_i5_st.2.1 orb1_trees_b_valid_i5_st.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.1 orb1_trees_b_valid_i5_st.2.2.2.2 (treeAt orb1_trees_b 5) [true, true, true, false, false, false, true, false] (by rfl) orb1_trees_b_valid_i5_sub_RRRLLLRLL orb1_trees_b_valid_i5_sub_RRRLLLRLR) orb1_trees_b_valid_i5_sub_RRRLLLRR)) orb1_trees_b_valid_i5_sub_RRRLLR) orb1_trees_b_valid_i5_sub_RRRLR) orb1_trees_b_valid_i5_sub_RRRR))))
+
+private def orb1_trees_b_valid_i6_st := (initPatSimd orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (patAt orb1_trees_b 6) 12 0 0 0 0 0).2
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLLLLLL :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, false, false, false] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLLLLLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLLLLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLLLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LLR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_LR :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, true] = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_i6_sub_R :
+    checkTree36At orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [true] = true := by rfl
+
+private lemma orb1_trees_b_valid_i6_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_b.drop 6).take 1) = true :=
+  checkPatList_singleton_at orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_b 6 (by rfl) (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, false] (by rfl) (checkTree36At_split orb1_tables orb1_trees_b_valid_i6_st.1 orb1_trees_b_valid_i6_st.2.1 orb1_trees_b_valid_i6_st.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.1 orb1_trees_b_valid_i6_st.2.2.2.2 (treeAt orb1_trees_b 6) [false, false, false, false, false, false] (by rfl) orb1_trees_b_valid_i6_sub_LLLLLLL orb1_trees_b_valid_i6_sub_LLLLLLR) orb1_trees_b_valid_i6_sub_LLLLLR) orb1_trees_b_valid_i6_sub_LLLLR) orb1_trees_b_valid_i6_sub_LLLR) orb1_trees_b_valid_i6_sub_LLR) orb1_trees_b_valid_i6_sub_LR) orb1_trees_b_valid_i6_sub_R)
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_c4 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_b.drop 7).take 11) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_c5 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_b.drop 18).take 1) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_b_valid_c6 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 19) = true := by rfl
+
+private lemma orb1_trees_b_valid_suf_5 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 18) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 1 (orb1_trees_b.drop 18) orb1_trees_b_valid_c5
+    (by rw [List.drop_drop]; exact orb1_trees_b_valid_c6)
+
+private lemma orb1_trees_b_valid_suf_4 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 7) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 11 (orb1_trees_b.drop 7) orb1_trees_b_valid_c4
+    (by rw [List.drop_drop]; exact orb1_trees_b_valid_suf_5)
+
+private lemma orb1_trees_b_valid_suf_3 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 6) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 1 (orb1_trees_b.drop 6) orb1_trees_b_valid_i6_valid
+    (by rw [List.drop_drop]; exact orb1_trees_b_valid_suf_4)
+
+private lemma orb1_trees_b_valid_suf_2 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 5) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 1 (orb1_trees_b.drop 5) orb1_trees_b_valid_i5_valid
+    (by rw [List.drop_drop]; exact orb1_trees_b_valid_suf_3)
+
+private lemma orb1_trees_b_valid_suf_1 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_b.drop 2) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 3 (orb1_trees_b.drop 2) orb1_trees_b_valid_c1
+    (by rw [List.drop_drop]; exact orb1_trees_b_valid_suf_2)
+
+theorem orb1_trees_b_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_b = true :=
+  (checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 2 orb1_trees_b orb1_trees_b_valid_c0 orb1_trees_b_valid_suf_1)
 
 end FourQubitCD
 end FourQubitMagic

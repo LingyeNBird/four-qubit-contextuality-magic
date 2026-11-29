@@ -1,3 +1,6 @@
+module
+
+public import FourQubitMagic.TwoQubitExactCertData
 import FourQubitMagic.TwoQubitExactCertPhi01
 import FourQubitMagic.TwoQubitExactCertPhi23
 import FourQubitMagic.TwoQubitExactCertPhi45
@@ -29,7 +32,7 @@ private theorem cert_from_raw_eq_target :
     trieEq (trieMergeAll 6 (s4Perms.map fun p => permuteTrie p rawCertTrieLit))
       (buildTargetTrie targetScale) = true := by rfl
 
-theorem cert_matches_target : checkCertMatchesTarget = true := by
+public theorem cert_matches_target : checkCertMatchesTarget = true := by
   change trieEq (trieMergeAll 6 (s4Perms.map fun p => permuteTrie p buildRawCertTrie))
     (buildTargetTrie targetScale) = true
   rw [buildRawCertTrie_eq]

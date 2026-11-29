@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FourQubitMagic.Challenge.pauliMoment4_four_gt_mub",
+    "FourQubitMagic.Challenge.pauliMoment4_four_ge_193_100",
+    "FourQubitMagic.Challenge.pauliMoment4_four_gt_mub_of_contextuality_1575",
+    "FourQubitMagic.Challenge.pauliMoment4_four_of_contextuality_1575",
+    "FourQubitMagic.Challenge.symp_turan_unified",
+    "FourQubitMagic.Challenge.cd_Qminus72_eq_315",
+    "FourQubitMagic.Challenge.cd_W72_eq_1575",
+    "FourQubitMagic.Challenge.signCubeSum_four_max_eq_6615",
+    "FourQubitMagic.Challenge.frustPairs_Qminus72_spikeSign4",
+    "FourQubitMagic.Challenge.frustPairs_ge_five_seventeenths",
+    "FourQubitMagic.Challenge.signCubeSum_le_seven_seventeenths",
+    "FourQubitMagic.Challenge.general_n_triangle_line_bit",
+    "FourQubitMagic.Challenge.general_n_triangle_line_homomorphism",
+    "FourQubitMagic.Challenge.pauliMoment4_ge_welch_add_universal",
+    "FourQubitMagic.Challenge.pauliMoment4_gt_welch",
+    "FourQubitMagic.Challenge.no_pauli_sic_all",
+    "FourQubitMagic.Challenge.pauliMoment4_four_ge_kramers",
+    "FourQubitMagic.Challenge.pauliMoment4_contextuality_bridge"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

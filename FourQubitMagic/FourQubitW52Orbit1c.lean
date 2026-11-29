@@ -1,4 +1,8 @@
-import FourQubitMagic.FourQubitW52DPLL
+module
+
+public import FourQubitMagic.FourQubitW52DPLL
+
+@[expose] public section
 
 namespace FourQubitMagic
 namespace FourQubitCD
@@ -46,7 +50,38 @@ def orb1_trees_c : List (Nat × Tree36) := [
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 16000000 in
-theorem orb1_trees_c_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_c = true := by rfl
+private lemma orb1_trees_c_valid_c0 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_c.take 4) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_c_valid_c1 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_c.drop 4).take 2) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_c_valid_c2 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_c.drop 6).take 11) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_c_valid_c3 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] ((orb1_trees_c.drop 17).take 3) = true := by rfl
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 16000000 in
+private lemma orb1_trees_c_valid_c4 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_c.drop 20) = true := by rfl
+
+private lemma orb1_trees_c_valid_suf_3 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_c.drop 17) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 3 (orb1_trees_c.drop 17) orb1_trees_c_valid_c3
+    (by rw [List.drop_drop]; exact orb1_trees_c_valid_c4)
+
+private lemma orb1_trees_c_valid_suf_2 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_c.drop 6) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 11 (orb1_trees_c.drop 6) orb1_trees_c_valid_c2
+    (by rw [List.drop_drop]; exact orb1_trees_c_valid_suf_3)
+
+private lemma orb1_trees_c_valid_suf_1 : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] (orb1_trees_c.drop 4) = true :=
+  checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 2 (orb1_trees_c.drop 4) orb1_trees_c_valid_c1
+    (by rw [List.drop_drop]; exact orb1_trees_c_valid_suf_2)
+
+theorem orb1_trees_c_valid : checkPatList orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] orb1_trees_c = true :=
+  (checkPatList_take_drop orb1_tables [0, 3, 4, 5, 10, 11, 28, 31, 32, 33, 34, 35] 4 orb1_trees_c orb1_trees_c_valid_c0 orb1_trees_c_valid_suf_1)
 
 end FourQubitCD
 end FourQubitMagic

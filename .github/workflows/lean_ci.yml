@@ -64,10 +64,15 @@ jobs:
             FourQubitMagic.TwoQubitExactCertPhi45 \
             FourQubitMagic.TwoQubitExactCert \
             FourQubitMagic.TwoQubitExactMin \
-            FourQubitMagic
+            FourQubitMagic \
+            Challenge \
+            Solution
           do
             lake build "$mod"
           done
+
+      - name: Run Palomar comparator check (Lean 4 + nanoda)
+        run: PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --inadvisably-no-sandbox --config comparator.json
 
       - name: Run Audit.lean & verify standard axioms only
         run: |
@@ -88,12 +93,15 @@ jobs:
           print("All 28 audited declarations depend solely on standard Lean axioms.")
           EOF
 
-      - name: Verify zero sorry/native_decide/custom axioms in source code
+      - name: Verify zero sorry/native_decide/custom axioms in library and Solution
         run: |
           python3 - <<'EOF'
           import pathlib, re
           pattern = re.compile(r"\b(sorry|axiom|native_decide|unsafe|implemented_by|extern)\b")
-          files = [pathlib.Path("FourQubitMagic.lean")] + sorted(pathlib.Path("FourQubitMagic").glob("*.lean"))
+          files = (
+              [pathlib.Path("FourQubitMagic.lean"), pathlib.Path("Solution.lean")]
+              + sorted(pathlib.Path("FourQubitMagic").glob("*.lean"))
+          )
           hits = []
           for p in files:
               in_block = False
@@ -123,3 +131,6 @@ jobs:
           assert not hits, "Forbidden keywords found in code:\n" + "\n".join(hits)
           print(f"Zero forbidden keywords across {len(files)} Lean source files.")
           EOF
+
+      - name: Verify arithmetic, hygiene, and paper cross-audit
+        run: python3 scripts/verify_claims.py

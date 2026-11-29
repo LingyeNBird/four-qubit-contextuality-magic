@@ -1,6 +1,11 @@
+module
+
+public import FourQubitMagic.FourQubitW52Orbit0
 import FourQubitMagic.FourQubitW52Orbit0Hits1
 import FourQubitMagic.FourQubitW52Orbit0Hits2
 import FourQubitMagic.FourQubitW52Orbit0Hits3
+
+public section
 
 namespace FourQubitMagic
 

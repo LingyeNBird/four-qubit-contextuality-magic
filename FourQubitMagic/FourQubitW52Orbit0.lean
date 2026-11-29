@@ -1,5 +1,7 @@
-import FourQubitMagic.FourQubitQminus52
-import FourQubitMagic.FourQubitCDCerts
+module
+
+public import FourQubitMagic.FourQubitQminus52
+public import FourQubitMagic.FourQubitCDCerts
 
 set_option linter.constructorNameAsVariable false
 
@@ -15,6 +17,8 @@ Proves `orbit0_hits_sp42` using:
 4. Pigeonhole + `V_TO_0` + `STAB_U0_0` reducing ALL valid `k ≤ 5` subsets to `134` canonical
    representatives (`CANON_K5` → `Sp42`).
 -/
+
+@[expose] public section
 
 namespace FourQubitMagic
 

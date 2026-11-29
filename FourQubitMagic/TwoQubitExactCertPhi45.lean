@@ -1,4 +1,8 @@
-import FourQubitMagic.TwoQubitExactCertData
+module
+
+public import FourQubitMagic.TwoQubitExactCertData
+
+@[expose] public section
 
 namespace FourQubitMagic
 

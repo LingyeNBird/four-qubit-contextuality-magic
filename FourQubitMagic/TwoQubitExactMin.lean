@@ -1,5 +1,8 @@
+module
+
+public import FourQubitMagic.SpikeFamily
 import FourQubitMagic.TwoQubitExactCert
-import FourQubitMagic.SpikeFamily
+import Mathlib.Tactic
 
 /-!
 # Exact Sharp Global Minimum of the 2-Qubit Pauli Fourth Moment: `min F₂(|ψ⟩) = 7/4`
@@ -2401,6 +2404,8 @@ end TwoQubitExactMin
 
 open TwoQubitExactMin
 
+public section
+
 /-! ### Part 5: Main Headline Theorems (`F₂(|ψ⟩) ≥ 7/4` and Exact Global Minimum `min F₂ = 7/4`) -/
 
 /-- **Exact Sharp 2-Qubit Pauli Fourth-Moment Lower Bound (`F₂(|ψ⟩) ≥ 7/4`)**:
@@ -2443,5 +2448,7 @@ theorem pauliMoment4_two_min_eq_seven_fourths :
   refine ⟨spikeState 2 (1 / 2), spikeState_unit hf, ?_⟩
   rw [pauliMoment4_spikeState (by norm_num) hf]
   unfold spikeMomentPoly; norm_num
+
+end
 
 end FourQubitMagic

@@ -1,9 +1,14 @@
-import FourQubitMagic.FourQubitCDCerts1
-import FourQubitMagic.FourQubitCDCerts2
-import FourQubitMagic.FourQubitCDCerts3
-import FourQubitMagic.FourQubitCDCerts4
-import FourQubitMagic.FourQubitCDCerts5
-import FourQubitMagic.FourQubitCDCerts6
+module
+
+public import FourQubitMagic.FourQubitCDCerts1
+public import FourQubitMagic.FourQubitCDCerts2
+public import FourQubitMagic.FourQubitCDCerts3
+public import FourQubitMagic.FourQubitCDCerts4
+public import FourQubitMagic.FourQubitCDCerts5
+public import FourQubitMagic.FourQubitCDCerts6
+import Mathlib.Tactic
+
+@[expose] public section
 
 namespace FourQubitMagic
 namespace FourQubitCD

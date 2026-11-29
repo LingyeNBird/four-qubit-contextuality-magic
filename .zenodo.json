@@ -1,0 +1,23 @@
+{
+  "title": "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)",
+  "creators": [
+    {
+      "name": "Ye, Zhaoting",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-8457-0482"
+    }
+  ],
+  "description": "Standalone, pure-kernel Lean 4 formalization (v4.36.0, 39 submodules + root + Audit.lean, 28/28 audited declarations in Audit.lean, 18 zero-redundancy headline original theorems compared in Challenge.lean/Solution.lean via lake comparator with nanoda enabled, zero sorry, zero native_decide, standard foundational axioms only), full 27-page manuscript (paper/main.pdf), and standalone ANSI C99 and Python 3 verification scripts (Paper 3 in the Open Quantum Problem E28 Quartet). Proves unconditionally across all of CP^15 that every normalized four-qubit pure state satisfies F_4(|psi>) > 31/16 (M_2 < ln(256/31)) and F_4(|psi>) >= 193/100; provides the first pure-kernel proof-assistant formalization of the exact four-qubit symplectic contextuality degrees CD(Q^-(7,2)) = 315, CD(W(7,2)) = 1575, and max signCubeSum_4 = 6615 with simultaneous explicit attainment on all 120 elliptic quadrics by spikeSign4; lifts the frustration density universally to rho_n >= 5/17 for all n >= 4 via hyperbolic-pair symplectic double counting; and proves universal quantitative Welch separation, Kramers elliptic-quadric stability, and the general contextuality-to-magic bridge. An independent GNW t = 8 Hermitian-SOS calibration re-proof of F_2^* = 7/4 (Appendix A, citing Paper 1 10.5281/zenodo.24565157) is audited in Audit.lean and intentionally omitted from Challenge.lean/comparator.json. AI-assistance disclosure: Generative AI systems (Gemini 4 Neon and Claude Opus 5.5 in Google Antigravity) were extensively used under the author's supervision to assist with mathematical exploration, certificate search, Lean 4 formalization, companion scripts, and manuscript preparation. All 28 audited declarations in Audit.lean and all 18 compared theorems in Challenge.lean are independently verified end-to-end by the deterministic Lean 4 kernel (standard axioms only). The author reviewed all deposited materials and takes full responsibility for this software record.",
+  "keywords": [
+    "quantum information",
+    "stabilizer Renyi entropy",
+    "quantum magic",
+    "Pauli contextuality",
+    "symplectic polar spaces",
+    "mutually unbiased bases",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "MIT",
+  "upload_type": "software"
+}
