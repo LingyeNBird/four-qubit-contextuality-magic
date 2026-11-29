@@ -194,7 +194,7 @@ and hence $M_2(\ket{\psi}) < \ln(256/31) \approx 2.111189$ strictly across all o
 for every unit state $\ket{\psi} \in (\C^2)^{\otimes 4}$ (\lean{pauliMoment4\_four\_ge\_193\_100}).
 \end{maintheorem}
 
-\Cref{thm:f4-gt-mub} unconditionally refutes not only the existence of four-qubit Pauli-covariant MUB fiducials (Paper~2~\cite{ye2026multiqubitmub}) but also the possibility that \emph{any} general pure state in $\CP^{15}$ could attain or beat Liu--Low--Yin's conjectured $n = 4$ WH-MUB magic value $\ln(256/31)$~\cite{liu2026maximal}. Together with the certified upper bound $F_4(\ket{\psi_4(s^*)}) < 2.150521$ from Paper~2~\cite{ye2026multiqubitmub}, this brackets the true four-qubit optimum strictly above the MUB threshold:
+\Cref{thm:f4-gt-mub} unconditionally refutes not only the existence of four-qubit Pauli-covariant MUB fiducials (Paper~2~\cite{ye2026multiqubitmub}) but also the possibility that \emph{any} general pure state in $\CP^{15}$ could attain or beat the $n = 4$ value $M_2 = \ln(256/31)$ predicted by Liu--Low--Yin's general-$n$ WH-MUB conjecture~\cite{liu2026maximal}. Together with the certified upper bound $F_4(\ket{\psi_4(s^*)}) < 2.150521$ from Paper~2~\cite{ye2026multiqubitmub}, this brackets the true four-qubit optimum strictly above the MUB threshold:
 \[
   1.9375 = \frac{31}{16} \;<\; \min_{\ket{\psi} \in \CP^{15}} F_4(\ket{\psi}) \;\le\; F_4(\ket{\psi_4(s^*)}) \approx 2.150520.
 \]
@@ -271,7 +271,7 @@ Let $\Wspace(7,2)$ be the four-qubit binary symplectic polar space ($255$ points
 \end{enumerate}
 \end{maintheorem}
 
-Combining \Cref{thm:cd-exact} with exact hyperbolic-pair double counting (which establishes the averaging monotonicity $\rho_{n+1} \ge \rho_n$; \Cref{sec:lift}) yields a universal frustration-density lower bound across all qubit counts $n \ge 4$:
+Combining \Cref{thm:cd-exact} with exact hyperbolic-pair double counting (the same averaging argument that implies monotonicity $\rho_{n+1} \ge \rho_n$, formalized here for the constant $5/17$; \Cref{sec:lift}) yields a universal frustration-density lower bound across all qubit counts $n \ge 4$:
 
 \begin{maincorollary}[Universal all-$n \ge 4$ symplectic density lift]\label{cor:general-lift}
 For every $n \ge 4$ and every sign assignment $s : \F_2^{2n} \setminus \{0\} \to \{\pm 1\}$, letting $L_n := \frac{1}{6}(2^{2n}-1)(2^{2n-1}-2)$ denote the total number of lines of $\Wspace(2n-1,2)$,
@@ -344,7 +344,7 @@ $\Wspace(2n\!-\!1,2)$ & $(4^n\!-\!1) / L_n$ & $\rho_n \ge 1/5$~\cite{muller2025h
 
 Specifically:
 \begin{enumerate}[leftmargin=1.8em]
-  \item \textbf{Foundations and heuristic upper bounds (2022--2025):} de~Boutray et~al.~\cite{deboutray2022contextuality} introduced the contextuality degree for observable-based Kochen--Specker configurations in $\Wspace(2n-1,2)$. Muller et~al.~\cite{muller2024new} determined the exact three-qubit values $\CD(\Wspace(5,2)) = 63$, $\CD(\Qhyp(5,2)) = 21$, $\CD(\Qell(5,2)) = 9$, and obtained initial four-qubit SAT upper bounds $\CD(\Qhyp(7,2)) \le 500$ and $\CD(\Qell(7,2)) \le 351$. Subsequently, Muller, Saniga, Giorgetti, Holweck, and Kelleher~\cite{muller2025heuristic} developed a fast heuristic search yielding upper bounds $\CD(\Qell(7,2)) \le 315$, $\CD(\Qhyp(7,2)) \le 315$, and $\CD(\Wspace(7,2)) \le 1575$, while establishing the doily-averaging lower bound $\CD(\Wspace(2n-1,2)) \ge L_n/5$ (giving $1071 \le \CD(\Wspace(7,2)) \le 1575$ at $n = 4$).
+  \item \textbf{Foundations and heuristic upper bounds (2022--2025):} de~Boutray et~al.~\cite{deboutray2022contextuality} introduced the contextuality degree for observable-based Kochen--Specker configurations in $\Wspace(2n-1,2)$. Muller et~al.~\cite{muller2024new} determined the exact three-qubit values $\CD(\Wspace(5,2)) = 63$, $\CD(\Qhyp(5,2)) = 21$, $\CD(\Qell(5,2)) = 9$, and obtained initial four-qubit SAT upper bounds $\CD(\Qhyp(7,2)) \le 500$ and $\CD(\Qell(7,2)) \le 351$. Subsequently, Muller, Saniga, Giorgetti, Holweck, and Kelleher~\cite{muller2025heuristic} developed a fast heuristic search yielding upper bounds $\CD(\Qell(7,2)) \le 315$, $\CD(\Qhyp(7,2)) \le 315$, and $\CD(\Wspace(7,2)) \le 1575$, while proving recursively from the two-qubit doily ($d_2 = 3$) via $\Wspace(2n-3,2)$ embeddings that $\CD(\Wspace(2n-1,2)) \ge (4^n - 1)(4^{n-1} - 1)/15 = L_n/5$ (\cite[\S4]{muller2025heuristic}, giving $1071 \le \CD(\Wspace(7,2)) \le 1575$ at $n = 4$).
   \item \textbf{Resolution of the \emph{hyperbolic} quadric $\Qhyp(7,2)$ (October 19, 2026):} Li, Gupta, and Ganesh~\cite{li2026hyperbolic} proved Muller et~al.'s conjecture for the four-qubit \emph{hyperbolic} quadric $\Qhyp(7,2)$ ($135$ points, $1{,}575$ lines): because every doily $GQ(2,2) \subset \Qhyp(7,2)$ violates at least $3$ of its $15$ lines, averaging over doilies gives $\CD(\Qhyp(7,2)) \ge 1575/5 = 315$ (matching the upper bound with density $1/5$), and a SAT/DRAT enumeration classified all $240$ optimal sets ($\cong \DW(5,2)$). Their general doily bound $\CD(\mathcal{Q}^\pm) \ge \lceil L/5 \rceil$ gives only $\lceil 1071/5 \rceil = 215$ on the \emph{elliptic} quadric $\Qell(7,2)$, and they explicitly posed $\CD(\Qell(7,2))$ and $\CD(\Wspace(7,2))$ as Open Problem~1 in~\cite[\S11]{li2026hyperbolic}.
   \item \textbf{Independent computer-assisted preprint on $\Qell(7,2)$ and $\Wspace(7,2)$ (October 20, 2026):} Immediately following~\cite{li2026hyperbolic}, Brent~W.~Jonah posted a preprint on Aqora~\cite{jonah2026answers} announcing a computer-assisted proof (using an exhaustive C census, integer Bareiss elimination, and a standard-library Python verifier, without formal proof-assistant verification) that $\CD(\Qell(7,2)) = 315$ and $\CD(\Wspace(7,2)) = 1575$ (together with $\CD(\Qhyp(9,2)) = 6975$).
   \item \textbf{Distinctive contributions of the present work:} Independently of~\cite{jonah2026answers}, we provide: (a)~the \emph{first end-to-end pure-kernel Lean~4 formalization} of $\CD(\Qell(7,2)) = 315$, $\CD(\Wspace(7,2)) = 1575$, and $\max_\sigma \signCube_4(\sigma) = 6615$, replacing external C/SAT/Bareiss trust bases with a pure-kernel verification of $\Orth^-(6,2)$ classification, zero-search spectral projection, $144$-bit SIMD DPLL soundness, and $42$ integer Cholesky certificates; (b)~the formalized all-$n \ge 4$ symplectic density lift $\rho_n \ge 5/17$ (\Cref{cor:general-lift}) and all-$n$ triangle--line cocycle identity (\Cref{lem:tri-line}); and (c)~the quantum-information payoff that motivated this development---the \emph{first unconditional proof} that $F_4(\ket{\psi}) > 31/16$ for every four-qubit pure state across all of $\CP^{15}$ (\Cref{thm:f4-gt-mub}), together with the general Welch, Kramers, and contextuality-bridge theorems (\Cref{thm:welch-kramers-bridge}).
@@ -604,7 +604,7 @@ To cross from $215$ to $315$, one must couple a three-qubit hyperplane section $
   \draw[arr] (p3.south) -- ++(0,-0.35) -| ($(p4.north)+(-2.2,0)$);
   \draw[arr] (exact.south) -- ++(0,-0.35) -| ($(p4.north)+(2.2,0)$);
 \end{tikzpicture}
-\caption{Complete end-to-end architecture of the pure-kernel Lean~4 proof establishing \Cref{thm:f4-gt-mub,thm:cd-exact} and \Cref{cor:general-lift} across $34$ core modules (zero \leantab{sorry}, zero \leantab{native\_decide}).}\label{fig:proof-arch}
+\caption{Complete end-to-end architecture of the pure-kernel Lean~4 proof establishing \Cref{thm:f4-gt-mub,thm:cd-exact} and \Cref{cor:general-lift} across $33$ submodules (all library submodules outside the six two-qubit calibration files; \Cref{tab:lean-map}; zero \leantab{sorry}, zero \leantab{native\_decide}).}\label{fig:proof-arch}
 \end{figure}
 
 \subsection{Part 0: Triple double-counting and \texorpdfstring{$\Orth^{-}(8,2)$ / $\Sp(6,2)$}{O-(8,2) / Sp(6,2)} transitivity}\label{sec:part0}
@@ -780,7 +780,7 @@ Notice that the identity holds with zero exceptions in any dimension $n$, direct
 
 \subsection{Hyperbolic-pair double counting and symplectic induction (\texorpdfstring{$n \to n + 1$}{n -> n+1})}
 
-To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$ (establishing the averaging monotonicity $\rho_{n+1} \ge \rho_n$ formalized in \Cref{cor:general-lift}), we induct on $n$ using ordered \emph{hyperbolic pairs} $(u, v) \in \F_2^{2(n+1)} \times \F_2^{2(n+1)}$ with $\omega(u, v) = 1$:
+To lift the frustration density $\rho_4 = 1575/5355 = 5/17$ to every $n \ge 4$ (the same averaging step implies general monotonicity $\rho_{n+1} \ge \rho_n$, while \Cref{cor:general-lift} formalizes the $5/17$ case directly by induction), we induct on $n$ using ordered \emph{hyperbolic pairs} $(u, v) \in \F_2^{2(n+1)} \times \F_2^{2(n+1)}$ with $\omega(u, v) = 1$:
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{Exact hyperbolic-pair counts:} In $\F_2^{2(n+1)}$, each of the $2^{2n+2} - 1$ nonzero vectors $u$ has exactly $2^{2n+1}$ anticommuting partners $v$, giving $(2^{2n+2}-1)\,2^{2n+1}$ ordered hyperbolic pairs in total (\lean{card\_all\_hypPairs}).
   \item \textbf{Fiber cardinality inside $\{p, q\}^\perp$:} For any distinct nonzero commuting pair $(p, q)$ in $\Wspace(2n+1,2)$, the orthogonal complement $S := \{p, q\}^\perp$ has cardinality $2^{2n}$ and $4$-element radical $R := \{0, p, q, p+q\} \subseteq S$. By symplectic character orthogonality, every $u \in R$ has $0$ anticommuting partners in $S$, whereas every $u \in S \setminus R$ has exactly $\abs{S}/2 = 2^{2n-1}$ partners in $S$ (\lean{card\_hypPairs\_in\_perp}). Hence every ordered commuting pair $(p, q)$ lies inside $\{u, v\}^\perp$ for \emph{exactly} $(2^{2n}-4)\,2^{2n-1}$ ordered hyperbolic pairs $(u, v)$, yielding the exact double-counting identity (\lean{double\_count\_hypPairs}):
@@ -966,12 +966,12 @@ Now fix any Lagrangian $L \le \F_2^8$, write $S_2 := \sum_{p \in L\setminus\{0\}
   = \left(2 S_4 - \frac{S_2}{8} - \frac{S_2^2}{16}\right)
     + \frac{1}{256}\sum_{x \notin L} \bigl(s(x) - 16 c_x^2\bigr)^2.
 \end{equation}
-Write $h(x) := s(x) - 16 c_x^2$ for $x \notin L$ (and $0$ for $x \in L$). For any exterior point $u \notin L$, $h$ sums to $0$ on every coset $a + L$ and obeys the cross-coset self-duality identity $\sum_{x \notin L} (-1)^{\omega(u,x)} h(x) = 16\, h(u)$ (from~\eqref{eq:symp-self-dual} and $\sum_{q \in L} (-1)^{\omega(u, x+q)} = 0$). Testing $h$ against the explicit dual vector supported on $\F_2^8 \setminus L$,
+Write $g(x) := s(x) - 16 c_x^2$ for $x \notin L$ (and $0$ for $x \in L$). For any exterior point $u \notin L$, $g$ sums to $0$ on every coset $a + L$ and obeys the cross-coset self-duality identity $\sum_{x \notin L} (-1)^{\omega(u,x)} g(x) = 16\, g(u)$ (from~\eqref{eq:symp-self-dual} and $\sum_{q \in L} (-1)^{\omega(u, x+q)} = 0$). Testing $g$ against the explicit dual vector supported on $\F_2^8 \setminus L$,
 \[
   v(x) := \frac{1}{2}\mathbf{1}_{x = u} - \frac{1}{32}\mathbf{1}_{x \in u + L} + \frac{1}{32}(-1)^{\omega(u, x)}
   \qquad (x \notin L),
 \]
-gives $\sum_{x \notin L} h(x)v(x) = h(u)$ and $\sum_{x \notin L} v(x)^2 = 1/2$, so Cauchy--Schwarz forces $\sum_{x \notin L} h(x)^2 \ge 2 h(u)^2$. Combining this with $s(u) \ge 1 - S_2$ yields the single-point Pythagoras bound (\lean{val\_D\_le\_excess}):
+gives $\sum_{x \notin L} g(x)v(x) = g(u)$ and $\sum_{x \notin L} v(x)^2 = 1/2$, so Cauchy--Schwarz forces $\sum_{x \notin L} g(x)^2 \ge 2 g(u)^2$. Combining this with $s(u) \ge 1 - S_2$ yields the single-point Pythagoras bound (\lean{val\_D\_le\_excess}):
 \begin{equation}\label{eq:val-D}
   F_4(\ket{\psi}) - \frac{31}{16}
   \;\ge\; \left(2 S_4 - \frac{S_2}{8} - \frac{S_2^2}{16}\right)
