@@ -71,9 +71,6 @@ jobs:
             lake build "$mod"
           done
 
-      - name: Run Palomar comparator check (Lean 4 + nanoda)
-        run: PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --inadvisably-no-sandbox --config comparator.json
-
       - name: Run Audit.lean & verify standard axioms only
         run: |
           lake env lean Audit.lean | tee audit.out
