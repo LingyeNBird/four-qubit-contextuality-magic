@@ -53,11 +53,11 @@ sources:
   - title: "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)"
     authors:
       - "Zhaoting Ye"
-    id: "https://doi.org/TBD_ZENODO_DOI"
+    id: "https://doi.org/10.5281/zenodo.25185609"
     type: preprint
     location: "https://github.com/LingyeNBird/four-qubit-contextuality-magic"
     relationship: other
-    note: "Companion 27-page manuscript (Paper 3 in the E28 Quartet; author ORCID 0009-0006-8457-0482) presenting the new results formalized here for the first time, distinct from no_pauli_sic_all (independently proving Godsil and Roy 2009) and cd_Qminus72_eq_315 / cd_W72_eq_1575 (independently proving in pure-kernel Lean 4 the four-qubit contextuality degrees independently proved via C/Python in Brent W. Jonah, Oct 2026). Archived under Zenodo DOI placeholder TBD_ZENODO_DOI."
+    note: "Companion 27-page manuscript (Paper 3 in the E28 Quartet; author ORCID 0009-0006-8457-0482) presenting the new results formalized here for the first time, distinct from no_pauli_sic_all (independently proving Godsil and Roy 2009) and cd_Qminus72_eq_315 / cd_W72_eq_1575 (independently proving in pure-kernel Lean 4 the four-qubit contextuality degrees independently proved via C/Python in Brent W. Jonah, Oct 2026). Archived at Zenodo concept DOI 10.5281/zenodo.25185609 (v1.0: 10.5281/zenodo.25185610)."
     license: "MIT"
   - title: "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs"
     authors:

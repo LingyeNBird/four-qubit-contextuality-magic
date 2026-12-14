@@ -1,5 +1,6 @@
 # Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of $W(7,2)$ and $\mathcal{Q}^-(7,2)$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25185609.svg)](https://doi.org/10.5281/zenodo.25185609)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.36.0%20%2B%20Mathlib4-blue)](lean-toolchain)
 [![Axiom Audit](https://img.shields.io/badge/Audit-28%2F28%20Pure%20Kernel%20(0%20sorry)-brightgreen)](Audit.lean)
 [![Paper PDF](https://img.shields.io/badge/Paper-main.pdf%20(27%20pp.)-orange)](paper/main.pdf)
@@ -18,7 +19,7 @@ This repository is the **third** installment in a machine-checked research serie
 | :--- | :--- | :--- | :--- |
 | **Paper 1** | [`two-qubit-maximal-magic`](https://github.com/LingyeNBird/two-qubit-maximal-magic) — First proof of $F_2^* = 7/4$ via $\mathrm{SO}(6)$ geometry & equivariant SOS | `10.5281/zenodo.24565157` | `PALOMAR-2026-11-27-000019 v1` |
 | **Paper 2** | [`multi-qubit-mub-nonexistence`](https://github.com/LingyeNBird/multi-qubit-mub-nonexistence) — Non-existence of Pauli-covariant MUB fiducials & Alltop phase functions on $\mathbb{F}_2^n$ ($n \ge 2$) | `10.5281/zenodo.24566133` | `PALOMAR-2026-11-27-000023 v1` |
-| **Paper 3 (this repo)** | `four-qubit-contextuality-magic` — Unconditional $F_4 > 31/16$ on all of $\mathbb{CP}^{15}$, exact $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$ & $\mathrm{CD}(W(7,2)) = 1575$, all-$n \ge 4$ lift $\rho_n \ge 5/17$ | *(pending archival release)* | *(pending registration)* |
+| **Paper 3 (this repo)** | [`four-qubit-contextuality-magic`](https://github.com/LingyeNBird/four-qubit-contextuality-magic) — Unconditional $F_4 > 31/16$ on all of $\mathbb{CP}^{15}$, exact $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$ & $\mathrm{CD}(W(7,2)) = 1575$, all-$n \ge 4$ lift $\rho_n \ge 5/17$ | `10.5281/zenodo.25185609` | *(pending registration)* |
 | **Paper 4** | [`asymptotic-multiqubit-magic`](https://github.com/LingyeNBird/asymptotic-multiqubit-magic) — General-$n$ asymptotic magic, structural barriers, and Pauli-slicing renormalization ($\frac{17}{8} > 2$ gaps) | `10.5281/zenodo.24650668` | *(verification in progress)* |
 
 ---
