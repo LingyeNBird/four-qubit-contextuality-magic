@@ -19,6 +19,7 @@ This repository is the **third** installment in a machine-checked research serie
 | **Paper 1** | [`two-qubit-maximal-magic`](https://github.com/LingyeNBird/two-qubit-maximal-magic) — First proof of $F_2^* = 7/4$ via $\mathrm{SO}(6)$ geometry & equivariant SOS | `10.5281/zenodo.24565157` | `PALOMAR-2026-11-27-000019 v1` |
 | **Paper 2** | [`multi-qubit-mub-nonexistence`](https://github.com/LingyeNBird/multi-qubit-mub-nonexistence) — Non-existence of Pauli-covariant MUB fiducials & Alltop phase functions on $\mathbb{F}_2^n$ ($n \ge 2$) | `10.5281/zenodo.24566133` | `PALOMAR-2026-11-27-000023 v1` |
 | **Paper 3 (this repo)** | `four-qubit-contextuality-magic` — Unconditional $F_4 > 31/16$ on all of $\mathbb{CP}^{15}$, exact $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$ & $\mathrm{CD}(W(7,2)) = 1575$, all-$n \ge 4$ lift $\rho_n \ge 5/17$ | *(pending archival release)* | *(pending registration)* |
+| **Paper 4** | [`asymptotic-multiqubit-magic`](https://github.com/LingyeNBird/asymptotic-multiqubit-magic) — General-$n$ asymptotic magic, structural barriers, and Pauli-slicing renormalization ($\frac{17}{8} > 2$ gaps) | `10.5281/zenodo.24650668` | *(verification in progress)* |
 
 ---
 
@@ -41,7 +42,7 @@ All **28** top-level declarations in [`Audit.lean`](Audit.lean) compile with **z
    strictly improving the doily-embedding density $1/5$ by a factor of $25/17$ for every $n \ge 4$.
 
 4. **General Pure-State Foundations (`pauliMoment4_gt_welch`, `no_pauli_sic_all`, `pauliMoment4_contextuality_bridge`, `pauliMoment4_spike_eq`)**:
-   Universal strict separation above the Welch bound $F_n(|\psi\rangle) > \frac{2d}{d+1}$ for every $n \ge 2$ and every pure state $|\psi\rangle \in (\mathbb{C}^2)^{\otimes n}$, elementary Pauli-SIC non-existence for all $n \ge 2$, the general contextuality-to-magic bridge inequality, and the exact $n$-qubit spike-family Pauli fourth moment.
+   Universal strict separation above the Welch bound $F_n(|\psi\rangle) > \frac{2d}{d+1}$ and elementary Pauli-SIC non-existence for every $n \in \{2\} \cup \{4, 5, \dots\}$ (excluding the $n = 3$ Hoggar SIC), the general contextuality-to-magic bridge inequality, and the exact $n$-qubit spike-family Pauli fourth moment.
 
 5. **Methodology Calibration Appendix (`pauliMoment4_two_min_eq_seven_fourths`)**:
    Independent direct degree-8 Hermitian Gross–Nezami–Walter (GNW) $t = 8$ moment-matrix SOS certificate for $F_2^* = 7/4$ on $\mathbb{C}^4$ via a 6-block $\mathrm{Diag}_{32} \rtimes S_4$ decomposition (independent of the earlier $\mathrm{SO}(6)$ proof in Paper 1, `10.5281/zenodo.24565157`).

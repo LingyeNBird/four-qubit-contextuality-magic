@@ -6,28 +6,35 @@ project:
   description: >-
     Standalone, pure-kernel Lean 4 formalization (Paper 3 in the Open Quantum Problem E28 Quartet)
     establishing unconditional strict separation of all four-qubit pure quantum states beyond the
-    mutually unbiased bases (MUB) fourth Pauli-moment benchmark, the first pure-kernel proof-assistant
-    determination of the exact four-qubit symplectic contextuality degrees CD(Q^-(7,2)) = 315 and
-    CD(W(7,2)) = 1575, and a universal all-n >= 4 symplectic frustration density lift ρ_n >= 5/17.
-    Scope and verification accounting: comparator.json verifies 18 zero-redundancy headline original
-    theorems in Challenge.lean / Solution.lean (with nanoda enabled) spanning all four core pillars
-    of the manuscript—(1) unconditional strict separation F_4(|ψ⟩) > 31/16 across all of CP^15
-    (equivalently M_2(|ψ⟩) < ln(256/31)), direct contextuality-bridge bound F_4(|ψ⟩) >= 193/100,
+    mutually unbiased bases (MUB) fourth Pauli-moment benchmark, an end-to-end pure-kernel
+    proof-assistant determination of the exact four-qubit symplectic contextuality degrees
+    CD(Q^-(7,2)) = 315 and CD(W(7,2)) = 1575, and a universal all-n >= 4 symplectic frustration
+    density lift ρ_n >= 5/17. Scope and provenance accounting: comparator.json verifies 18
+    zero-redundancy headline theorems in Challenge.lean / Solution.lean (with nanoda enabled)
+    spanning all four core pillars of the manuscript. Provenance distinction: no_pauli_sic_all
+    independently proves Godsil and Roy's (2009) complex Pauli-SIC non-existence obstruction for
+    n in {2} U {4, 5, ...}, and cd_Qminus72_eq_315 / cd_W72_eq_1575 provide an independent
+    pure-kernel Lean 4 proof of the four-qubit contextuality degrees independently proved via
+    C/Python computation in Brent W. Jonah (October 2026) (both sources recorded below with
+    relationship independently-proves), whereas the remaining compared results are first presented
+    here—(1) unconditional strict separation F_4(|ψ⟩) > 31/16 across all of CP^15 (yielding
+    M_2(|ψ⟩) < ln(256/31) algebraically), direct contextuality-bridge bound F_4(|ψ⟩) >= 193/100,
     their modular reductions from signCubeSum_4 <= 6615, and unified symplectic Turán thresholds on
-    F_2^8; (2) exact four-qubit contextuality degrees CD(Q^-(7,2)) = 315 across all 120 elliptic
-    quadrics, CD(W(7,2)) = 1575, exact max signCubeSum_4 = 6615, and simultaneous explicit attainment
-    by spikeSign4; (3) universal all-n >= 4 hyperbolic-pair symplectic lift ρ_n >= 5/17 and
-    signCubeSum_n <= (7/17)·3 L_n plus the exact all-n triangle-line cocycle homomorphism; and
-    (4) general pure-state quantitative Welch separation, elementary Pauli-SIC non-existence for all
-    n in {2} U {4, 5, ...}, four-qubit Kramers elliptic-quadric stability F_4 >= 32/17 + 33/10000,
-    and the universal all-n >= 2 contextuality-to-magic bridge. In addition, Audit.lean independently
-    audits all 28/28 declarations across the full 41-file library FourQubitMagic (zero sorry, zero
-    native_decide, standard foundational axioms only). Originality boundary: Appendix A's independent
-    direct degree-8 Hermitian GNW t = 8 SOS calibration re-proof of F_2^* = 7/4 (TwoQubitExactCert*
-    and TwoQubitExactMin, originally proved via SO(6) geometry in Paper 1 PALOMAR-2026-11-27-000019 v1),
-    the weaker n = 2 demonstration bound pauliMoment4_two_ge, and the internal certificate witness
-    check mainTree_valid are deliberately omitted from Challenge.lean / Solution.lean / comparator.json
-    to preserve strict originality separation from Paper 1, while remaining audited in Audit.lean (28/28).
+    F_2^8; (2) exact max signCubeSum_4 = 6615 and simultaneous explicit attainment on all 120
+    elliptic quadrics by spikeSign4 (alongside the pure-kernel formalization of CD(Q^-(7,2)) = 315
+    and CD(W(7,2)) = 1575); (3) universal all-n >= 4 hyperbolic-pair symplectic lift ρ_n >= 5/17
+    (stated in cross-multiplied integer form) and signCubeSum_n <= (7/17)·3 L_n plus the exact
+    all-n triangle-line cocycle homomorphism; and (4) general pure-state quantitative Welch
+    separation for n in {2} U {4, 5, ...}, four-qubit Kramers elliptic-quadric stability
+    F_4 >= 32/17 + 33/10000, and the universal all-n >= 2 contextuality-to-magic bridge. In
+    addition, Audit.lean independently audits all 28/28 declarations across the full 41-file library
+    FourQubitMagic (zero sorry, zero native_decide, standard foundational axioms only). Originality
+    boundary: Appendix A's independent direct degree-8 Hermitian GNW t = 8 SOS calibration re-proof
+    of F_2^* = 7/4 (TwoQubitExactCert* and TwoQubitExactMin, originally proved via SO(6) geometry in
+    Paper 1 PALOMAR-2026-11-27-000019 v1), the weaker n = 2 demonstration bound pauliMoment4_two_ge,
+    and the internal certificate witness check mainTree_valid are deliberately omitted from
+    Challenge.lean / Solution.lean / comparator.json to preserve strict separation from Paper 1,
+    while remaining audited in Audit.lean (28/28).
     AI-assistance disclosure: the bulk of the technical work (mathematical exploration, certificate
     search, Lean 4 formalization, companion scripts, and manuscript drafting) was carried out using
     AI systems under the author's problem selection, direction, and oversight; mathematical validity
@@ -47,10 +54,10 @@ sources:
     authors:
       - "Zhaoting Ye"
     id: "https://doi.org/TBD_ZENODO_DOI"
-    type: original-proof
+    type: preprint
     location: "https://github.com/LingyeNBird/four-qubit-contextuality-magic"
     relationship: other
-    note: "First presentation of this work (Paper 3 in the E28 Quartet; author ORCID 0009-0006-8457-0482). Companion 27-page manuscript (paper/main.pdf), pure-kernel Lean 4 formalization, and standalone C99/Python verification scripts archived under Zenodo DOI placeholder TBD_ZENODO_DOI."
+    note: "Companion 27-page manuscript (Paper 3 in the E28 Quartet; author ORCID 0009-0006-8457-0482) presenting the new results formalized here for the first time, distinct from no_pauli_sic_all (independently proving Godsil and Roy 2009) and cd_Qminus72_eq_315 / cd_W72_eq_1575 (independently proving in pure-kernel Lean 4 the four-qubit contextuality degrees independently proved via C/Python in Brent W. Jonah, Oct 2026). Archived under Zenodo DOI placeholder TBD_ZENODO_DOI."
     license: "MIT"
   - title: "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs"
     authors:
@@ -71,11 +78,11 @@ sources:
   - title: "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization"
     authors:
       - "Zhaoting Ye"
-    id: "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
+    id: "https://doi.org/10.5281/zenodo.24650668"
     type: "other"
-    location: "Companion manuscript and Lean 4 formalization (asymptotic-multiqubit-magic)"
+    location: "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
     relationship: background
-    note: "E28 Paper 4: establishes general-n asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)), twin-star complex/real Pauli-SIC classifications, structural LP/Gowers/Clifford-PPT barriers, and Pauli-slicing renormalization."
+    note: "E28 Paper 4 (Zenodo concept DOI 10.5281/zenodo.24650668): establishes general-n asymptotic contextuality scaling on W(2n-1, 2), twin-star complex/real Pauli-SIC classifications, structural LP/Gowers/Clifford-PPT barriers, and Pauli-slicing renormalization."
   - title: "Maximal magic for two-qubit states"
     authors:
       - "Qiaofeng Liu"
@@ -157,8 +164,8 @@ sources:
     id: "https://aqora.io"
     type: "other"
     location: "Preprint posted on Aqora (October 2026)"
-    relationship: background
-    note: "Independent computer-assisted proof (C census, Bareiss elimination, Python verifier) for four-qubit contextuality degrees; Theorem 2 provides an independent end-to-end pure-kernel Lean 4 formalization."
+    relationship: independently-proves
+    note: "Independent computer-assisted proof (C census, Bareiss elimination, Python verifier) establishing CD(Q^-(7,2)) = 315 and CD(W(7,2)) = 1575; cd_Qminus72_eq_315 and cd_W72_eq_1575 provide an independent end-to-end pure-kernel Lean 4 formalization."
   - title: "Product Weyl–Heisenberg covariant mutually unbiased bases and extremal non-stabilizerness"
     authors:
       - "Bogdan S. Damski"
@@ -178,8 +185,8 @@ sources:
     id: "https://doi.org/10.1016/j.ejc.2008.01.002"
     type: "paper"
     location: "Eur. J. Comb. 30(1), 246–262 (2009)"
-    relationship: background
-    note: "Proves non-existence of multi-qubit Pauli-covariant SIC-POVMs for n not in {1, 3}; recovered quantitatively in Theorem 3(i)."
+    relationship: independently-proves
+    note: "Proves non-existence of multi-qubit Pauli-covariant SIC-POVMs for n not in {1, 3}; independently proved here via quantitative Welch separation in no_pauli_sic_all."
   - title: "Lower bounds on the maximum cross correlation of signals"
     authors:
       - "Lloyd R. Welch"
@@ -253,15 +260,19 @@ automation:
 
 fidelity:
   divergences: >-
-    No mathematical divergences on any of the 18 compared theorems. Note on scope: Appendix A's
-    independent GNW t = 8 calibration re-proof of F_2^* = 7/4 (Proposition A.1 in paper/main.tex),
-    the weaker n = 2 analytic demonstration bound pauliMoment4_two_ge in Theorem 3(i), and the
-    internal certificate-tree lemma FourQubitMUB.mainTree_valid are verified in Audit.lean (28/28)
-    but intentionally omitted from Challenge.lean / comparator.json so that the Palomar entry
-    contains strictly original non-overlapping results relative to Paper 1 (PALOMAR-2026-11-27-000019 v1).
-    In Theorem 2, frustrated line counts CD(G) are stated equivalently via ordered frustrated
-    commuting pairs `frustPairs` (6 ordered pairs per unordered line: 315 * 6 = 1890 and
-    1575 * 6 = 9450), matching the exact convention documented in paper/main.tex.
+    No mathematical divergences on any of the 18 compared theorems. Notes on exact statement forms
+    and scope: (1) Appendix A's independent GNW t = 8 calibration re-proof of F_2^* = 7/4
+    (Proposition A.1 in paper/main.tex), the weaker n = 2 analytic demonstration bound
+    pauliMoment4_two_ge in Theorem 3(i), and the internal certificate-tree lemma
+    FourQubitMUB.mainTree_valid are verified in Audit.lean (28/28) but intentionally omitted from
+    Challenge.lean / comparator.json so that this entry does not overlap with Paper 1
+    (PALOMAR-2026-11-27-000019 v1). (2) pauliMoment4_four_gt_mub proves 31/16 < pauliMoment4 4 ψ
+    directly; the equivalent stabilizer Rényi entropy inequality M_2 < ln(256/31) follows
+    algebraically in prose from M_2 = -ln(F_4 / 16). (3) In Theorem 2, frustrated line counts CD(G)
+    are stated equivalently via ordered frustrated commuting pairs `frustPairs` (6 ordered pairs
+    per unordered line: 315 * 6 = 1890 and 1575 * 6 = 9450), and in Corollary 1
+    `frustPairs_ge_five_seventeenths` states ρ_n >= 5/17 in exact cross-multiplied integer form
+    5 * ((2^(2n) - 1) * (2^(2n-1) - 2)) <= 17 * frustPairs (nzPts n) s, matching paper/main.tex.
 
 review:
   status: "self-assessed"
@@ -269,10 +280,11 @@ review:
     - "none"
   notes: >-
     Not formally peer reviewed. All 28/28 declarations pass pure-kernel axiom verification in
-    Audit.lean, all 18 headline original theorems pass lake comparator comparator.json with nanoda
-    enabled, scripts/verify_claims.py checks all exact rational identities, zero forbidden keywords,
-    and 28/28 paper-Lean cross-references, and scripts/verify_Qminus72_spectral_and_spike.c
-    independently verifies W(7,2), Q^-(7,2), spikeSign4, and the Jacobi spectrum.
+    Audit.lean, scripts/verify_claims.py performs automated checks of exact rational identities,
+    forbidden-keyword hygiene, and theorem identifier references in paper/main.tex (not a
+    mathematical review of theorem-to-manuscript semantic alignment), and
+    scripts/verify_Qminus72_spectral_and_spike.c independently checks W(7,2), Q^-(7,2), spikeSign4,
+    and the Jacobi spectrum.
 
 alignment:
   namespace: "FourQubitMagic.Challenge"
